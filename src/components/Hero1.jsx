@@ -6,6 +6,8 @@ const TITLE_LINES = [
     ['ARCHITECTS'],
 ];
 
+const SERVICE_LINES = ['Architect', 'Interior Designer', 'Vastu Consultant'];
+
 const Hero1 = () => {
     const containerRef = useRef(null);
     const introTimelineRef = useRef(null);
@@ -320,7 +322,7 @@ const Hero1 = () => {
     }, []);
 
     const renderWord = (word, keyPrefix) => (
-        <span key={keyPrefix} className="inline-flex whitespace-nowrap">
+        <span key={keyPrefix} className="inline-flex whitespace-nowrap gap-[0.012em] sm:gap-[0.016em]">
             {word.split('').map((char, charIndex) => (
                 <span
                     key={`${keyPrefix}-${charIndex}`}
@@ -411,11 +413,21 @@ const Hero1 = () => {
                         }
                     }}
                 >
+                    <div className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-accent/85 sm:mb-8 sm:gap-x-5 sm:text-[13px] md:text-[14px]">
+                        {SERVICE_LINES.map((item, index) => (
+                            <React.Fragment key={item}>
+                                {index > 0 && (
+                                    <span className="text-accent/45">|</span>
+                                )}
+                                <span>{item}</span>
+                            </React.Fragment>
+                        ))}
+                    </div>
                     <div className="space-y-3 sm:space-y-4 md:space-y-5">
                         {TITLE_LINES.map((line, lineIndex) => (
                             <div
                                 key={`line-${lineIndex}`}
-                                className="hero1-brand-shadow flex items-center justify-center gap-x-[0.13em] font-display text-[clamp(3.15rem,10vw,8.5rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.07em] text-accent sm:gap-x-[0.15em]"
+                                className="hero1-brand-shadow flex items-center justify-center gap-x-[0.16em] font-display text-[clamp(3rem,9.6vw,8.25rem)] font-extrabold uppercase leading-[0.84] text-accent sm:gap-x-[0.18em]"
                             >
                                 {line.map((word, wordIndex) => renderWord(word, `${lineIndex}-${wordIndex}`))}
                             </div>

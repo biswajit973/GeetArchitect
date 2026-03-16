@@ -103,6 +103,105 @@
     }
 }
 
+.animate-process-float {
+    animation: process-float 4.4s ease-in-out infinite;
+}
+
+@keyframes process-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+.process-type-shell {
+    display: inline-flex;
+    justify-content: center;
+    max-width: 100%;
+}
+
+.process-type-line {
+    display: inline-block;
+    overflow: hidden;
+    width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    border-right: 1px solid transparent;
+    color: var(--process-accent);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.process-type-line.is-typing {
+    animation: process-type-reveal var(--typing-duration, 1.45s) steps(12, end) var(--typing-delay, 0s) forwards;
+}
+
+@keyframes process-type-reveal {
+    0% {
+        width: 0;
+        border-right-color: currentColor;
+    }
+
+    88% {
+        width: min(var(--typing-width), 100%);
+        border-right-color: currentColor;
+    }
+
+    100% {
+        width: min(var(--typing-width), 100%);
+        border-right-color: transparent;
+    }
+}
+
+.ongoing-blink {
+    animation: ongoing-blink 1.8s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(138, 21, 56, 0.35);
+}
+
+.ongoing-blink::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 1px solid rgba(138, 21, 56, 0.22);
+    animation: ongoing-ring 1.8s ease-out infinite;
+}
+
+@keyframes ongoing-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes ongoing-ring {
+    0% {
+        opacity: 0.7;
+        transform: scale(0.85);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
 .hero1-blueprint-surface {
     background:
         radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0) 43%),

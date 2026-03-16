@@ -4,29 +4,132 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const JHAROKHA_FRAMES = {
+    pointed: {
+        outer: "M22 168V58C34 54 48 42 60 22C72 42 86 54 98 58V168H22Z",
+        innerTransform: "translate(7.5 7) scale(0.85 0.9)",
+        shellClass: "px-[14px] py-[4px]",
+        glowClass: "inset-x-[22%] top-[12%] h-24",
+        contentClass: "pt-10",
+        topSpacerClass: "h-[86px]",
+        bodyClass: "min-h-[148px] pt-3",
+        iconWrapClass: "w-[38px] h-[38px]",
+        titleWrapClass: "max-w-[178px]",
+        bodyWrapClass: "max-w-[188px]",
+        bottomPanelClass: "max-w-[196px] pb-3",
+    },
+    shouldered: {
+        outer: "M20 168V74H27V57C27 47 33 39 41 35C49 31 56 24 60 14C64 24 71 31 79 35C87 39 93 47 93 57V74H100V168H20Z",
+        innerTransform: "translate(7.5 8.5) scale(0.85 0.885)",
+        shellClass: "px-[12px] py-[5px]",
+        glowClass: "inset-x-[20%] top-[13%] h-24",
+        contentClass: "pt-[42px]",
+        topSpacerClass: "h-[88px]",
+        bodyClass: "min-h-[146px] pt-2",
+        iconWrapClass: "w-[38px] h-[38px]",
+        titleWrapClass: "max-w-[182px]",
+        bodyWrapClass: "max-w-[190px]",
+        bottomPanelClass: "max-w-[196px] pb-3",
+    },
+    scalloped: {
+        outer: "M22 168V72C22 63 27 57 33 55C34 47 40 40 47 38C49 30 54 24 60 20C66 24 71 30 73 38C80 40 86 47 87 55C93 57 98 63 98 72V168H22Z",
+        innerTransform: "translate(8 9) scale(0.84 0.87)",
+        shellClass: "px-[15px] py-[5px]",
+        glowClass: "inset-x-[22%] top-[12%] h-24",
+        contentClass: "pt-[42px]",
+        topSpacerClass: "h-[92px]",
+        bodyClass: "min-h-[146px] pt-2",
+        iconWrapClass: "w-[40px] h-[40px]",
+        titleWrapClass: "max-w-[182px]",
+        bodyWrapClass: "max-w-[188px]",
+        bottomPanelClass: "max-w-[194px] pb-3",
+    },
+    dome: {
+        outer: "M18 168V82H24C24 44 40 18 60 18C80 18 96 44 96 82H102V168H18Z",
+        innerTransform: "translate(7.5 9) scale(0.85 0.87)",
+        shellClass: "px-[11px] py-[6px]",
+        glowClass: "inset-x-[19%] top-[12%] h-28",
+        contentClass: "pt-[46px]",
+        topSpacerClass: "h-[96px]",
+        bodyClass: "min-h-[148px] pt-2",
+        iconWrapClass: "w-[38px] h-[38px]",
+        titleWrapClass: "max-w-[192px]",
+        bodyWrapClass: "max-w-[196px]",
+        bottomPanelClass: "max-w-[202px] pb-3",
+    },
+};
+
+const JharokhaFrame = ({ frame }) => (
+    <svg
+        className="w-full h-full"
+        viewBox="0 0 120 180"
+        preserveAspectRatio="xMidYMax meet"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <path
+            d={frame.outer}
+            className="fill-[var(--process-fill)] stroke-[var(--process-stroke)] group-hover:fill-[var(--process-fill-hover)] group-hover:stroke-[var(--process-hover)] transition-all duration-700"
+            vectorEffect="non-scaling-stroke"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+        <path
+            d={frame.outer}
+            transform={frame.innerTransform}
+            className="stroke-transparent group-hover:stroke-[var(--process-inner)] transition-all duration-700"
+            vectorEffect="non-scaling-stroke"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
 const Process = () => {
     const sectionRef = useRef(null);
 
     const steps = [
         {
-            id: "01", title: "Talk", desc: "We start by listening to your needs, your budget, and how you want the space to work.",
+            id: "01", title: "Talk", descLines: ["We understand", "your needs first."],
+            frame: JHAROKHA_FRAMES.pointed,
+            palette: {
+                accent: '#bf6d82',
+                stroke: 'rgba(191, 109, 130, 0.68)',
+                hover: 'rgba(238, 183, 196, 0.94)',
+                inner: 'rgba(191, 109, 130, 0.3)',
+                fill: 'rgba(191, 109, 130, 0.022)',
+                fillHover: 'rgba(191, 109, 130, 0.06)',
+                line: 'rgba(191, 109, 130, 0.34)',
+                glow: 'radial-gradient(circle at 50% 22%, rgba(191, 109, 130, 0.22), transparent 62%)',
+            },
             icon: (
-                <svg className="w-[50px] h-[50px] text-accent animate-float-slow animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-                    {/* Document */}
+                <svg className="w-full h-full text-current animate-process-float animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.95" strokeLinecap="round" strokeLinejoin="round">
                     <path pathLength="100" d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
                     <polyline pathLength="100" points="13 2 13 9 20 9"></polyline>
                     <path pathLength="100" className="draw-delayed" d="M8 13h4"></path>
                     <path pathLength="100" className="draw-delayed" d="M8 17h4"></path>
-                    {/* Magnifying Glass Overlay */}
                     <circle pathLength="100" cx="16" cy="16" r="3" className="stroke-white stroke-[1.2px]"></circle>
                     <line pathLength="100" x1="18.1" y1="18.1" x2="21.5" y2="21.5" className="stroke-white stroke-[1.2px]"></line>
                 </svg>
             )
         },
         {
-            id: "02", title: "Design", desc: "We turn the idea into drawings, layouts, and clear design choices before work begins.",
+            id: "02", title: "Design", descLines: ["We turn ideas", "into clear plans."],
+            frame: JHAROKHA_FRAMES.scalloped,
+            palette: {
+                accent: '#6fa09f',
+                stroke: 'rgba(111, 160, 159, 0.66)',
+                hover: 'rgba(176, 219, 217, 0.94)',
+                inner: 'rgba(111, 160, 159, 0.28)',
+                fill: 'rgba(111, 160, 159, 0.022)',
+                fillHover: 'rgba(111, 160, 159, 0.06)',
+                line: 'rgba(111, 160, 159, 0.34)',
+                glow: 'radial-gradient(circle at 50% 22%, rgba(111, 160, 159, 0.22), transparent 62%)',
+            },
             icon: (
-                <svg className="w-[50px] h-[50px] text-accent animate-float-slow animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: '0.5s' }}>
+                <svg className="w-full h-full text-current animate-process-float animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.95" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: '0.5s' }}>
                     {/* Architectural Plan Grid */}
                     <rect pathLength="100" x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                     <line pathLength="100" x1="9" y1="3" x2="9" y2="21" className="draw-delayed stroke-white/30"></line>
@@ -40,9 +143,20 @@ const Process = () => {
             )
         },
         {
-            id: "03", title: "Build", desc: "We guide the work on site and make sure the design is built the right way.",
+            id: "03", title: "Build", descLines: ["We guide", "the work on the site."],
+            frame: JHAROKHA_FRAMES.shouldered,
+            palette: {
+                accent: '#bb9360',
+                stroke: 'rgba(187, 147, 96, 0.66)',
+                hover: 'rgba(233, 206, 167, 0.94)',
+                inner: 'rgba(187, 147, 96, 0.28)',
+                fill: 'rgba(187, 147, 96, 0.022)',
+                fillHover: 'rgba(187, 147, 96, 0.06)',
+                line: 'rgba(187, 147, 96, 0.34)',
+                glow: 'radial-gradient(circle at 50% 22%, rgba(187, 147, 96, 0.22), transparent 62%)',
+            },
             icon: (
-                <svg className="w-[50px] h-[50px] text-accent animate-float-slow animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: '1s' }}>
+                <svg className="w-full h-full text-current animate-process-float animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.95" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: '1s' }}>
                     {/* Building Base */}
                     <path pathLength="100" d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"></path>
                     <path pathLength="100" d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
@@ -57,9 +171,20 @@ const Process = () => {
             )
         },
         {
-            id: "04", title: "Handover", desc: "When the work is done, we hand over a space that is ready to use and easy to enjoy.",
+            id: "04", title: "Handover", descLines: ["We hand over", "a ready space."],
+            frame: JHAROKHA_FRAMES.dome,
+            palette: {
+                accent: '#8795c4',
+                stroke: 'rgba(135, 149, 196, 0.68)',
+                hover: 'rgba(201, 209, 242, 0.94)',
+                inner: 'rgba(135, 149, 196, 0.3)',
+                fill: 'rgba(135, 149, 196, 0.022)',
+                fillHover: 'rgba(135, 149, 196, 0.06)',
+                line: 'rgba(135, 149, 196, 0.34)',
+                glow: 'radial-gradient(circle at 50% 22%, rgba(135, 149, 196, 0.22), transparent 62%)',
+            },
             icon: (
-                <svg className="w-[50px] h-[50px] text-accent animate-float-slow animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: '1.5s' }}>
+                <svg className="w-full h-full text-current animate-process-float animate-process-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.95" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: '1.5s' }}>
                     {/* Key Body */}
                     <path pathLength="100" d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" className="stroke-white"></path>
                     {/* Delivery Sparkles */}
@@ -98,65 +223,71 @@ const Process = () => {
                 </div>
 
                 <div className="w-full px-6 sm:px-8 lg:px-20">
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 w-full">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 w-full items-start justify-items-center">
 
-                        {steps.map((step, index) => (
-                            <div key={index} className="process-card w-full relative group flex flex-col min-h-[450px]">
+                        {steps.map((step) => (
+                            <div
+                                key={step.id}
+                                className="process-card w-full max-w-[320px] sm:max-w-[330px] relative group flex flex-col min-h-[474px]"
+                                style={{
+                                    '--process-fill': step.palette.fill,
+                                    '--process-fill-hover': step.palette.fillHover,
+                                    '--process-stroke': step.palette.stroke,
+                                    '--process-hover': step.palette.hover,
+                                    '--process-inner': step.palette.inner,
+                                    '--process-accent': step.palette.accent,
+                                    '--process-line': step.palette.line,
+                                }}
+                            >
 
-                                {/* Authentic Indian Cusped Arch SVG */}
-                                <div className="absolute inset-0 pointer-events-none z-0">
-                                    <svg className="w-full h-full drop-shadow-2xl" viewBox="0 0 100 150" preserveAspectRatio="none">
-                                        {/* Main Background & Border */}
-                                        <path
-                                            d="M100,150 L100,70 Q100,55 85,55 Q85,40 70,40 Q70,25 55,25 Q55,10 50,0 Q45,10 45,25 Q30,25 30,40 Q15,40 15,55 Q0,55 0,70 L0,150 Z"
-                                            className="fill-white/[0.02] stroke-white/10 group-hover:fill-white/5 group-hover:stroke-accent/40 transition-all duration-700"
-                                            vectorEffect="non-scaling-stroke"
-                                            strokeWidth="2"
-                                        />
-                                        {/* Hover Inner Accent Frame */}
-                                        <path
-                                            d="M100,150 L100,70 Q100,55 85,55 Q85,40 70,40 Q70,25 55,25 Q55,10 50,0 Q45,10 45,25 Q30,25 30,40 Q15,40 15,55 Q0,55 0,70 L0,150 Z"
-                                            className="fill-transparent stroke-transparent group-hover:stroke-accent/20 transition-all duration-700 origin-bottom scale-[0.93]"
-                                            vectorEffect="non-scaling-stroke"
-                                            strokeWidth="1"
-                                        />
-                                    </svg>
+                                <div className={`absolute inset-0 pointer-events-none z-0 ${step.frame.shellClass}`}>
+                                    <JharokhaFrame frame={step.frame} />
                                 </div>
 
-                                <div className="p-8 lg:px-10 lg:py-12 relative z-10 flex flex-col h-full items-center text-center w-full">
+                                <div
+                                    className={`absolute rounded-full blur-3xl pointer-events-none z-0 ${step.frame.glowClass}`}
+                                    style={{ background: step.palette.glow }}
+                                ></div>
 
-                                    {/* Icon & Phase Group - Fixed Height Container */}
-                                    <div className="relative flex flex-col items-center justify-end h-[140px] w-full mb-6">
-                                        {/* Icon (Fixed bounds) */}
-                                        <div className="flex items-center justify-center w-[50px] h-[50px] mb-4 relative z-10">
+                                <div className={`p-8 lg:px-10 lg:pb-12 relative z-10 flex flex-col h-full items-center text-center w-full min-w-0 ${step.frame.contentClass}`}>
+
+                                    <div className={`w-full ${step.frame.topSpacerClass}`}></div>
+
+                                    <div className={`flex w-full flex-col items-center justify-center ${step.frame.bodyClass}`}>
+                                        <div
+                                            className={`flex items-center justify-center relative z-10 overflow-hidden text-[var(--process-accent)] ${step.frame.iconWrapClass}`}
+                                        >
                                             {step.icon}
                                         </div>
-
-                                        {/* Phase Label */}
-                                        <h4 className="font-serif italic text-accent text-lg opacity-90 relative z-10 m-0 leading-none">
-                                            Step {step.id}
-                                        </h4>
                                     </div>
 
-                                    {/* Heading - Fixed minimum height for baseline alignment */}
-                                    <div className="h-10 flex items-center justify-center mb-5">
-                                        <h3 className="text-[28px] lg:text-[32px] font-serif font-bold text-white tracking-wide leading-none">{step.title}</h3>
-                                    </div>
-
-                                    {/* Description */}
-                                    <p className="text-white/60 font-sans text-[14.5px] leading-relaxed group-hover:text-white/90 transition-colors duration-500 max-w-[280px]">
-                                        {step.desc}
-                                    </p>
-
-                                    {/* Spacer to push footer to bottom equally */}
-                                    <div className="flex-grow"></div>
-
-                                    {/* Footer Dot Line (Always pushes to bottom exactly) */}
                                     <div className="mt-8 flex items-center justify-center w-full relative h-[2px]">
-                                        <div className="w-2 h-2 rounded-full bg-accent/40 group-hover:bg-accent transition-all duration-500 relative z-10 shadow-[0_0_10px_rgba(204,88,51,0.5)]"></div>
-                                        <div className="absolute top-1/2 left-[10%] w-[80%] h-[1px] -translate-y-1/2 text-transparent" style={{
-                                            backgroundImage: 'linear-gradient(90deg, transparent 0%, rgba(204,88,51,0.2) 50%, transparent 100%)'
-                                        }}></div>
+                                        <div
+                                            className="w-2 h-2 rounded-full transition-all duration-500 relative z-10 shadow-[0_0_14px_var(--process-line)] bg-[var(--process-accent)]"
+                                        ></div>
+                                        <div
+                                            className="absolute top-1/2 left-1/2 w-[62%] h-[1px] -translate-x-1/2 -translate-y-1/2 text-transparent"
+                                            style={{
+                                                backgroundImage: `linear-gradient(90deg, transparent 0%, ${step.palette.line} 50%, transparent 100%)`
+                                            }}
+                                        ></div>
+                                    </div>
+
+                                    <div className={`mt-6 flex min-h-[112px] flex-col items-center justify-start w-full ${step.frame.bottomPanelClass}`}>
+                                        <div className="flex flex-col items-center">
+                                            <div className={`flex items-center justify-center w-full ${step.frame.titleWrapClass}`}>
+                                                <h3 className="font-sans text-[15px] font-semibold uppercase tracking-[0.24em] text-white/92">
+                                                    {step.title}
+                                                </h3>
+                                            </div>
+                                            <p className={`mt-4 text-white/60 font-sans text-[13.5px] leading-[1.6] group-hover:text-white/85 transition-colors duration-500 text-center ${step.frame.bodyWrapClass}`}>
+                                                {step.descLines.map((line) => (
+                                                    <span key={line} className="block">
+                                                    {line}
+                                                </span>
+                                            ))}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
