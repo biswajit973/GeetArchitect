@@ -10,22 +10,22 @@ const BlogSection = () => {
             <div className="max-w-5xl mx-auto">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="w-10 h-[1px] bg-accent"></span>
-                    <span className="text-accent font-sans uppercase tracking-[0.3em] text-xs font-bold">From Our Studio</span>
+                    <span className="text-accent font-sans uppercase tracking-[0.3em] text-xs font-bold">Why Clients Choose Us</span>
                 </div>
 
                 <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-primary leading-[1.1] tracking-tight mb-10">
-                    Good design is closer than you think.
+                    Design decisions get easier when the process is clear.
                 </h2>
 
                 <div className="space-y-6 max-w-3xl">
                     <p className="font-sans leading-relaxed text-primary/80 text-xl font-medium">
-                        If you live in Odisha, you do not need to go to a big city to find good design help.
+                        We do not just show ideas. We help clients make better decisions from the first brief to the final execution stage.
                     </p>
                     <p className="font-sans leading-relaxed text-primary/70 text-lg">
-                        We work from Junagarh and take projects across Odisha. We help with house plans, interiors, and Vaastu planning in a simple and clear way.
+                        Clients come to us for smart space planning, Vaastu-integrated design, premium yet cost-effective interiors, and strong 3D visualisation before site work begins.
                     </p>
                     <p className="font-sans leading-relaxed text-primary/70 text-lg">
-                        Our goal is simple: give you good design, clear guidance, and work that fits your budget.
+                        The goal is simple: create spaces that are beautiful, practical, sustainable, and valuable for the people using them.
                     </p>
                 </div>
 
@@ -37,7 +37,7 @@ const BlogSection = () => {
                         className="group relative bg-primary text-white px-8 py-4 rounded-full text-sm font-sans font-bold tracking-[0.2em] uppercase overflow-hidden hover:shadow-[0_10px_40px_rgba(0,0,0,0.2)] transition-all duration-500"
                     >
                         <span className="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-500 rounded-full"></span>
-                        <span className="relative z-10">Contact Us</span>
+                        <span className="relative z-10">Get Free Consultation</span>
                     </a>
 
                     <div className="flex items-center gap-2 text-primary/40 text-xs font-mono uppercase tracking-widest">

@@ -27,16 +27,16 @@ const About = () => {
             <div className="relative z-10 max-w-5xl mx-auto">
                 <h3 className="about-line text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-10">About Us</h3>
                 <h2 className="about-line text-4xl md:text-6xl lg:text-7xl font-sans font-medium leading-[1.2] tracking-tight">
-                    Good design is not just about <br />
-                    <span className="text-white/40">putting up walls.</span> <br />
+                    We design more than <br />
+                    <span className="text-white/40">just buildings.</span> <br />
                 </h2>
                 <div className="about-line w-full h-[1px] bg-white/20 my-10"></div>
                 <h2 className="about-line text-5xl md:text-7xl lg:text-8xl font-serif italic text-white leading-[1.1]">
-                    We focus on making <br />
-                    <span className="text-accent not-italic font-sans font-bold">spaces that fit your life.</span>
+                    We create spaces that <br />
+                    <span className="text-accent not-italic font-sans font-bold">work, inspire, and perform.</span>
                 </h2>
                 <p className="about-line text-xl md:text-2xl text-white/60 font-sans mt-16 max-w-3xl mx-auto leading-relaxed">
-                    We work from the first idea to the final handover. We focus on clear planning, useful design, and careful details.
+                    At Geet Agarwal Architects, every project starts with client needs, site conditions, budget efficiency, and future usability. That is how we deliver spaces that feel beautiful, practical, and valuable for the long term.
                 </p>
             </div>
         </section>

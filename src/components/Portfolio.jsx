@@ -56,51 +56,51 @@ const Portfolio = () => {
 
     const projects = [
         {
-            id: 1, title: "Naik Residence", desc: "Bhawanipatna • Home",
+            id: 1, title: "Naik Residence", desc: "Bhawanipatna • Residential",
             img: "/project_one_video/RENDER- EXTERIOR@BISWAJIT THAKUR 4.jpg",
             video: ["/project_one_video/EXTRIO.mp4", "/project_one_video/REEL1.mp4"],
             year: "2024",
-            simpleDesc: "A family home planned for comfort, light, and good airflow. The layout follows Vaastu ideas and still feels simple and modern.",
+            simpleDesc: "A Vaastu-aware family home shaped for daylight, airflow, and comfortable daily living.",
             longDesc: [
-                "This home was planned for a family that wanted a calm and practical house. We kept the plan open, brought in more daylight, and made the rooms easy to move through.",
-                "We used natural materials, good window placement, and simple detailing so the house feels fresh and comfortable every day."
+                "This residence was planned for a family that wanted a practical home with strong natural light, easy movement, and a calm everyday feel. We balanced Vaastu inputs with a clean modern layout.",
+                "The result is a home that feels open, efficient, and well connected to daily routines without adding unnecessary complexity."
             ],
-            features: ["Vaastu based plan", "Good airflow", "Natural light", "Family layout"]
+            features: ["Vaastu planning", "Family zoning", "Natural light", "Airflow"]
         },
         {
-            id: 2, title: "Lumina Workspace", desc: "Office • Interior", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80", year: "2023",
-            simpleDesc: "An office interior planned to feel bright, open, and easy to work in.",
+            id: 2, title: "Lumina Workspace", desc: "Raipur • Commercial Interior", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80", year: "2024",
+            simpleDesc: "A commercial workspace planned to feel efficient, bright, and client-ready from entry to meeting areas.",
             longDesc: [
-                "The client wanted a workplace that did not feel dull or closed. We opened up the layout and used soft finishes so the office feels more welcoming.",
-                "We also planned the lights, desks, and meeting areas carefully so people can work comfortably through the day."
+                "The client needed a space that supported team flow, visiting clients, and daily operations without feeling heavy or closed. We opened up the layout and gave each zone a clear purpose.",
+                "Lighting, material choices, and circulation were handled together so the space feels professional, comfortable, and easy to maintain."
             ],
-            features: ["Open layout", "Soft lighting", "Warm materials", "Better work flow"]
+            features: ["Commercial interior", "Work flow", "Meeting zones", "Lighting plan"]
         },
         {
-            id: 3, title: "Serene Villa", desc: "Home • Building Design", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80", year: "2022",
-            simpleDesc: "A private villa planned to connect the house with the garden and outdoor views.",
+            id: 3, title: "Campus Resource Centre", desc: "Kalahandi • Institutional", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80", year: "2023",
+            simpleDesc: "An institutional block designed for easy movement, better supervision, and durable day-to-day use.",
             longDesc: [
-                "This project was built on a difficult site, so the plan had to work with the land instead of fighting it. We placed the rooms to get better views and better light.",
-                "Large openings and simple outdoor links help the house feel open while still staying comfortable and private."
+                "This project focused on clarity, durability, and better everyday usability for staff and users. We prioritised movement patterns, visible circulation, and easy-to-maintain planning decisions.",
+                "The design keeps the building practical to operate while still giving it a clean and well-composed architectural identity."
             ],
-            features: ["Site based planning", "Open views", "Indoor outdoor link", "Simple modern look"]
+            features: ["Institutional planning", "Clear circulation", "Durable finishes", "Low maintenance"]
         },
         {
-            id: 4, title: "Minimal Loft", desc: "City Home • Renovation", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80", year: "2023",
-            simpleDesc: "A home renovation that made a small flat feel open, neat, and easy to live in.",
+            id: 4, title: "Urban Loft Renewal", desc: "Bhubaneswar • Interior Upgrade", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80", year: "2023",
+            simpleDesc: "A compact interior upgrade that made the home feel larger, calmer, and more efficient.",
             longDesc: [
-                "The old layout had too many closed rooms and not enough light. We removed extra partitions and made the plan more open.",
-                "Simple colors, hidden storage, and clean lines helped the home feel bigger without adding more area."
+                "The existing layout felt tight and visually heavy, so we reorganised the plan for better openness, cleaner storage, and more comfortable day-to-day use.",
+                "With disciplined detailing and simple finishes, the space now feels more premium without losing budget control."
             ],
-            features: ["Open plan", "Hidden storage", "More light", "Clean finish"]
+            features: ["Space saving", "Storage", "Clean finishes", "Better usability"]
         }
     ];
 
     return (
         <section ref={sectionRef} id="portfolio" className="bg-background pt-32 pb-20 overflow-hidden relative border-t border-black/5">
             <div className="px-8 max-w-7xl mx-auto mb-16 lg:mb-24">
-                <h2 className="text-4xl md:text-6xl font-serif text-primary mb-4">Our Work.</h2>
-                <p className="text-xl text-primary/60 font-sans max-w-2xl">Some of the homes and spaces we have worked on.</p>
+                <h2 className="text-4xl md:text-6xl font-serif text-primary mb-4">Selected Projects.</h2>
+                <p className="text-xl text-primary/60 font-sans max-w-3xl">Residential, commercial, institutional, and interior work shaped around function, budget, and long-term usability.</p>
             </div>
 
             <div className="lg:h-[70vh] w-full flex lg:items-center px-8 lg:px-0">

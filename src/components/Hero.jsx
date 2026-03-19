@@ -29,7 +29,7 @@ const Hero2 = () => {
         }
     };
 
-    const words = ["Home Design.", "Interior Design.", "Vaastu Planning."];
+    const words = ["Vaastu-aware homes.", "Cost-efficient interiors.", "Smarter workspaces."];
 
     useEffect(() => {
         let currentWordIndex = 0;
@@ -87,19 +87,34 @@ const Hero2 = () => {
 
             <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 mt-10">
                 <div className="max-w-3xl flex-1">
-                    <h2 className="hero-text text-accent font-sans uppercase tracking-[0.2em] font-semibold mb-6">What We Do</h2>
-                    <h1 className="hero-text text-6xl md:text-8xl lg:text-[7rem] font-sans font-bold text-primary leading-[1] mb-2 tracking-tight">We design</h1>
+                    <h2 className="hero-text text-accent font-sans uppercase tracking-[0.2em] font-semibold mb-6">Why Clients Choose Us</h2>
+                    <h1 className="hero-text text-6xl md:text-8xl lg:text-[7rem] font-sans font-bold text-primary leading-[1] mb-2 tracking-tight">Designing smart,</h1>
                     <div className="h-[7rem] md:h-[13rem] lg:h-[15rem] mb-4 md:mb-8">
                         <h1 className="hero-text text-5xl md:text-7xl lg:text-[6rem] font-serif italic text-primary leading-[1.2]">
                             {typedText}<span className="inline-block w-1 h-[3.5rem] md:h-[5rem] lg:h-[6rem] bg-accent ml-2 animate-pulse align-middle"></span>
                         </h1>
                     </div>
                     <p className="hero-text text-xl text-primary/70 max-w-xl mb-10 leading-relaxed font-sans cursor-text">
-                        We design homes and work spaces that look good, work well, and feel calm.
+                        From concept design to approvals, working drawings, and 3D visualisation, we help you make clear decisions and avoid costly site changes later.
                     </p>
-                    <button onClick={() => document.getElementById('connect-btn')?.click()} className="hero-btn magnetic-btn bg-accent text-white px-8 py-4 rounded-[2rem] font-medium text-lg hover:bg-white hover:text-primary shadow-xl transition-all">
-                        Talk to Us
-                    </button>
+                    <div className="hero-text mb-10 flex flex-wrap gap-3 text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-primary/70">
+                        <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">150+ Projects Since 2022</span>
+                        <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">Residential • Commercial • Interiors</span>
+                        <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">Council of Architecture</span>
+                    </div>
+                    <div className="flex flex-wrap gap-4">
+                        <button onClick={() => document.getElementById('connect-btn')?.click()} className="hero-btn magnetic-btn bg-accent text-white px-8 py-4 rounded-[2rem] font-medium text-lg hover:bg-white hover:text-primary shadow-xl transition-all">
+                            Get Free Consultation
+                        </button>
+                        <a
+                            href="https://wa.me/919060408408"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hero-btn rounded-[2rem] border border-primary/10 bg-white px-8 py-4 font-medium text-lg text-primary shadow-lg transition-all hover:border-accent hover:text-accent"
+                        >
+                            WhatsApp Now
+                        </a>
+                    </div>
                 </div>
 
                 <div ref={videoRef} className="hidden md:block relative z-20 shrink-0">

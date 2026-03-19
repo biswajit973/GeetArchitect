@@ -8,6 +8,13 @@ gsap.registerPlugin(ScrollTrigger);
 const PortfolioPage = () => {
     const pageRef = useRef(null);
 
+    const projectIndex = [
+        { id: '01', title: 'Naik Residence', meta: 'Bhawanipatna, Odisha • Residential' },
+        { id: '02', title: 'Lumina Workspace', meta: 'Raipur • Commercial Interior' },
+        { id: '03', title: 'Campus Resource Centre', meta: 'Kalahandi • Institutional' },
+        { id: '04', title: 'Urban Loft Renewal', meta: 'Bhubaneswar • Interior Upgrade' },
+    ];
+
     useEffect(() => {
         let ctx = gsap.context(() => {
             gsap.from(".header-reveal", { y: 80, opacity: 0, duration: 1.5, stagger: 0.2, ease: "power3.out" });
@@ -18,13 +25,6 @@ const PortfolioPage = () => {
         }, pageRef);
         return () => ctx.revert();
     }, []);
-
-    const editorialImages = [
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80",
-        "https://images.unsplash.com/photo-1600607687644-aac4c15cecb1?auto=format&fit=crop&q=80",
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80"
-    ];
 
     return (
         <main ref={pageRef} data-theme="dark" className="relative min-h-screen bg-[#0A0A0A] text-white pt-40 pb-20 overflow-hidden">
@@ -50,10 +50,10 @@ const PortfolioPage = () => {
                     <span className="w-12 h-[1px] bg-accent"></span> Our Work
                 </h3>
                 <h1 className="header-reveal text-6xl md:text-8xl font-serif leading-[1.1] mb-8 tracking-tight drop-shadow-2xl">
-                    See our <br /><span className="italic text-white/40">projects.</span>
+                    Projects shaped around <br /><span className="italic text-white/40">function, beauty, and value.</span>
                 </h1>
                 <p className="header-reveal text-xl text-white/70 max-w-2xl font-sans leading-relaxed drop-shadow-md">
-                    Look through some of our home, interior, and planning work.
+                    Explore residential, commercial, institutional, and interior work planned around client needs, site conditions, and clear execution.
                 </p>
             </div>
 
@@ -68,14 +68,14 @@ const PortfolioPage = () => {
                 </div>
 
                 <div className="flex flex-col border-t border-white/5">
-                    {editorialImages.map((_, idx) => (
-                        <div key={idx} className="group flex flex-col sm:flex-row sm:items-center justify-between py-6 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer px-4">
+                    {projectIndex.map((project) => (
+                        <div key={project.id} className="group flex flex-col sm:flex-row sm:items-center justify-between py-6 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer px-4">
                             <div className="flex items-center gap-6 sm:gap-12">
-                                <span className="font-mono text-sm text-white/30 group-hover:text-accent transition-colors">0{idx + 1}</span>
-                                <h3 className="font-serif text-xl sm:text-2xl font-bold text-white/80 group-hover:text-white transition-colors">Home Project {idx + 1}</h3>
+                                <span className="font-mono text-sm text-white/30 group-hover:text-accent transition-colors">{project.id}</span>
+                                <h3 className="font-serif text-xl sm:text-2xl font-bold text-white/80 group-hover:text-white transition-colors">{project.title}</h3>
                             </div>
                             <div className="mt-4 sm:mt-0 flex items-center gap-6">
-                                <p className="font-sans text-white/40 text-xs tracking-widest uppercase">Junagarh, India</p>
+                                <p className="font-sans text-white/40 text-xs tracking-widest uppercase">{project.meta}</p>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/20 group-hover:text-white transition-colors"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </div>
                         </div>

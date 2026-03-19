@@ -28,10 +28,10 @@ const AboutPage = () => {
                         <span className="w-12 h-[1px] bg-accent"></span> About the Studio
                     </h3>
                     <h1 className="hero-text text-6xl md:text-8xl font-serif leading-[1.1] mb-8 tracking-tight">
-                        Simple design. <br /><span className="italic text-white/40">Careful work.</span>
+                        Designing spaces that <br /><span className="italic text-white/40">work, inspire, and perform.</span>
                     </h1>
                     <p className="hero-text text-xl text-white/60 max-w-3xl font-sans leading-relaxed">
-                        We design homes, offices, and other spaces. We care about clear plans, good light, and spaces that are easy to use.
+                        Since 2022, Geet Agarwal Architects has delivered 150+ projects across residential, commercial, institutional, and interior work with a focus on planning, function, and long-term value.
                     </p>
                 </div>
             </div>

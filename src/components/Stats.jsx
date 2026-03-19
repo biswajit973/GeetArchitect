@@ -45,10 +45,10 @@ const Stats = () => {
     }, []);
 
     const statsList = [
-        { num: 3, suffix: " YR", label: "Years", desc: "Started in 2021" },
-        { num: 200000, suffix: "+", label: "Sq Ft", desc: "Work in progress" },
-        { num: 6, suffix: "+", label: "Team", desc: "People in the studio" },
-        { num: 40, suffix: "+", label: "Projects", desc: "Finished work" },
+        { num: 150, suffix: "+", label: "Projects", desc: "Delivered since 2022" },
+        { num: 4, suffix: "", label: "Domains", desc: "Residential to interiors" },
+        { num: 3, suffix: "+", label: "Core Services", desc: "Architecture, interiors, Vaastu" },
+        { num: 1, suffix: "", label: "Studio", desc: "End-to-end solutions under one roof" },
     ];
 
     return (

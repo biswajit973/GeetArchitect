@@ -33,24 +33,24 @@ const ServicesPage = () => {
                         <span className="w-12 h-[1px] bg-accent"></span> How We Work
                     </h3>
                     <h2 className="fade-up text-5xl md:text-6xl font-serif text-primary leading-tight mb-8">
-                        Careful design for <span className="italic text-primary/40">daily life.</span>
+                        Clear planning before <span className="italic text-primary/40">site work starts.</span>
                     </h2>
                     <p className="fade-up text-lg text-primary/60 font-sans leading-relaxed mb-8">
-                        We keep the work clear and simple. We plan the space, guide the design, and help the project move in the right order.
+                        We study your needs, site conditions, budget, and future use first. Then we move into concepts, 3D views, drawings, approvals, and site guidance in the right order.
                     </p>
                     <ul className="fade-up space-y-6 mb-12">
                         <li className="flex items-start gap-4">
                             <span className="shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-mono text-xs mt-1">01</span>
                             <div>
-                                <h4 className="font-serif font-bold text-xl text-primary mb-1">Light and Space</h4>
-                                <p className="font-sans text-primary/60 leading-relaxed text-sm">We plan room size, windows, and movement so the space feels open and easy to use.</p>
+                                <h4 className="font-serif font-bold text-xl text-primary mb-1">Space Planning</h4>
+                                <p className="font-sans text-primary/60 leading-relaxed text-sm">Smart layouts shaped around light, movement, usability, and future growth.</p>
                             </div>
                         </li>
                         <li className="flex items-start gap-4">
                             <span className="shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-mono text-xs mt-1">02</span>
                             <div>
-                                <h4 className="font-serif font-bold text-xl text-primary mb-1">Material Choice</h4>
-                                <p className="font-sans text-primary/60 leading-relaxed text-sm">We choose materials that look good, last long, and fit the way you live.</p>
+                                <h4 className="font-serif font-bold text-xl text-primary mb-1">Decision Clarity</h4>
+                                <p className="font-sans text-primary/60 leading-relaxed text-sm">3D views, approval drawings, and working drawings that reduce confusion and site mistakes.</p>
                             </div>
                         </li>
                     </ul>
@@ -61,9 +61,9 @@ const ServicesPage = () => {
             <div className="max-w-5xl mx-auto px-8 py-32 text-center fade-up bg-primary mb-20 rounded-[4rem] text-white shadow-2xl relative overflow-hidden">
                 <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
                 <div className="relative z-10">
-                    <h2 className="text-4xl md:text-6xl font-serif font-bold mb-4">Let's talk.</h2>
+                    <h2 className="text-4xl md:text-6xl font-serif font-bold mb-4">Start your project with clarity.</h2>
                     <p className="text-lg text-white/50 font-sans leading-relaxed mb-14 max-w-2xl mx-auto">
-                        Call, WhatsApp, or email us. We usually reply soon.
+                        Share your site, idea, or requirement. We help with homes, commercial spaces, interiors, Vaastu, and execution support.
                     </p>
 
                     {/* Three contact cards */}

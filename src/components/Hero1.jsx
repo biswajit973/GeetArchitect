@@ -13,6 +13,10 @@ const Hero1 = () => {
     const introTimelineRef = useRef(null);
     const isAnimatingRef = useRef(false);
 
+    const openConsultation = () => {
+        document.getElementById('connect-btn')?.click();
+    };
+
     const getHeroNodes = () => {
         if (!containerRef.current) return null;
 
@@ -432,6 +436,41 @@ const Hero1 = () => {
                                 {line.map((word, wordIndex) => renderWord(word, `${lineIndex}-${wordIndex}`))}
                             </div>
                         ))}
+                    </div>
+                    <p className="mt-8 max-w-3xl text-balance font-ui text-[clamp(1.15rem,2vw,1.9rem)] font-medium leading-[1.35] text-[#102752] sm:mt-10">
+                        Designing Spaces That Work, Inspire &amp; Perform
+                    </p>
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-[#102752]/72 sm:text-[12px]">
+                        <span className="rounded-full border border-[#102752]/12 bg-white/55 px-4 py-2">
+                            150+ Projects Since 2022
+                        </span>
+                        <span className="rounded-full border border-[#102752]/12 bg-white/55 px-4 py-2">
+                            Residential • Commercial • Interiors
+                        </span>
+                        <span className="rounded-full border border-[#102752]/12 bg-white/55 px-4 py-2">
+                            Approvals • 3D • Execution Support
+                        </span>
+                    </div>
+                    <div
+                        className="mt-8 flex flex-wrap items-center justify-center gap-4"
+                        onClick={(event) => event.stopPropagation()}
+                        onKeyDown={(event) => event.stopPropagation()}
+                    >
+                        <button
+                            type="button"
+                            onClick={openConsultation}
+                            className="rounded-full bg-accent px-7 py-3.5 font-ui text-[12px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_18px_38px_rgba(138,21,56,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
+                        >
+                            Get Free Consultation
+                        </button>
+                        <a
+                            href="https://wa.me/919060408408"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-full border border-[#102752]/16 bg-white/72 px-7 py-3.5 font-ui text-[12px] font-semibold uppercase tracking-[0.22em] text-[#102752] transition-transform duration-300 hover:-translate-y-0.5"
+                        >
+                            WhatsApp Now
+                        </a>
                     </div>
                     <span className="mt-8 font-ui text-[10px] uppercase tracking-[0.38em] text-[#102752]/44 sm:mt-10">
                         Tap the name

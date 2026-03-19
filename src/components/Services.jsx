@@ -68,9 +68,9 @@ const Services = () => {
     }, []);
 
     const services = [
-        { visual: ArchVisual, num: "01", title: "Building \nDesign", desc: "We plan homes and buildings that are easy to use, well lit, and made for your needs." },
-        { visual: InteriorVisual, num: "02", title: "Interior \nDesign", desc: "We design rooms that feel clean, warm, and comfortable for daily life." },
-        { visual: VastuVisual, num: "03", title: "Vaastu \nPlanning", desc: "We use Vaastu ideas in a simple and practical way when you want them." }
+        { visual: ArchVisual, num: "01", title: "Architecture & \nSpace Planning", desc: "Smart layouts for homes, commercial spaces, and institutions with better light, movement, and future usability." },
+        { visual: InteriorVisual, num: "02", title: "Interiors & \n3D Views", desc: "Premium yet cost-aware interiors with clear 3D visualisations that help you decide before work starts." },
+        { visual: VastuVisual, num: "03", title: "Vaastu & \nApproval Drawings", desc: "Practical Vaastu guidance and government approval drawings that keep the planning process smooth and hassle-free." }
     ];
 
     return (
@@ -80,7 +80,7 @@ const Services = () => {
                     <h3 className="text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-6 flex items-center gap-4">
                         <span className="w-12 h-[1px] bg-accent/30"></span> Our Services <span className="w-12 h-[1px] bg-accent/30"></span>
                     </h3>
-                    <h2 className="text-5xl md:text-7xl font-serif text-primary text-center tracking-tight leading-[1.1]">Design for<br /><span className="text-primary/40 italic text-4xl">daily life</span></h2>
+                    <h2 className="text-5xl md:text-7xl font-serif text-primary text-center tracking-tight leading-[1.1]">Complete support<br /><span className="text-primary/40 italic text-4xl">under one roof</span></h2>
                 </div>
 
                 <div className="grid lg:grid-cols-3 gap-8">

@@ -33,12 +33,12 @@ const FounderPage = () => {
                         <h3 className="founder-anim text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-6 flex items-center gap-4">
                             <span className="w-12 h-[1px] bg-accent"></span> About Geet
                         </h3>
-                        <h2 className="founder-anim text-5xl md:text-7xl font-serif font-bold text-primary mb-10 leading-tight">The work of <br /><span className="italic text-black/40">Geet Agarwal.</span></h2>
+                        <h2 className="founder-anim text-5xl md:text-7xl font-serif font-bold text-primary mb-10 leading-tight">Design with clarity, <br /><span className="italic text-black/40">detail, and responsibility.</span></h2>
                         <div className="founder-anim space-y-6 text-lg text-primary/70 font-sans leading-relaxed">
-                            <p>For Geet Agarwal, design should make life easier, calmer, and better to live in.</p>
-                            <p>His work focuses on clean layouts, natural light, and spaces that feel simple and comfortable from day one.</p>
+                            <p>Ar. Geet Agarwal leads the studio with a simple approach: understand the client clearly, plan the space carefully, and keep every design decision practical.</p>
+                            <p>His work brings together creative vision, technical precision, and real execution experience across residential, commercial, institutional, and interior projects.</p>
                             <div className="p-8 border-l-2 border-accent bg-accent/5 rounded-r-[2rem] mt-8">
-                                <p className="font-serif italic text-2xl md:text-3xl text-primary leading-snug">"A good room should feel easy, calm, and right for the people who use it."</p>
+                                <p className="font-serif italic text-2xl md:text-3xl text-primary leading-snug">"Beautiful spaces should also be practical, sustainable, and valuable for the client."</p>
                             </div>
                         </div>
                     </div>
@@ -48,21 +48,21 @@ const FounderPage = () => {
 
                         <div className="relative z-10 mb-16">
                             <h3 className="text-3xl font-serif font-bold mb-8 border-b border-white/10 pb-6 flex items-center justify-between">
-                                Awards and Work
+                                Credentials and Practice
                                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                             </h3>
                             <ul className="space-y-8">
                                 <li className="flex flex-col md:flex-row gap-4 md:gap-8 hover:transform hover:translate-x-2 transition-transform cursor-default border-b border-white/5 pb-4">
-                                    <span className="font-bold font-mono text-accent text-xl">2024</span>
-                                    <span className="text-white/80 font-sans text-lg md:text-xl">Won the <strong className="text-white font-serif tracking-wide">Silver Door Award</strong> for design work</span>
+                                    <span className="font-bold font-mono text-accent text-xl">COA</span>
+                                    <span className="text-white/80 font-sans text-lg md:text-xl">Licensed architect under the <strong className="text-white font-serif tracking-wide">Council of Architecture</strong>, Government of India</span>
                                 </li>
                                 <li className="flex flex-col md:flex-row gap-4 md:gap-8 hover:transform hover:translate-x-2 transition-transform cursor-default border-b border-white/5 pb-4">
-                                    <span className="font-bold font-mono text-accent text-xl">2023</span>
-                                    <span className="text-white/80 font-sans text-lg md:text-xl">Featured in an Odia design magazine</span>
+                                    <span className="font-bold font-mono text-accent text-xl">150+</span>
+                                    <span className="text-white/80 font-sans text-lg md:text-xl">Projects delivered across residential, commercial, institutional, and interior work</span>
                                 </li>
                                 <li className="flex flex-col md:flex-row gap-4 md:gap-8 hover:transform hover:translate-x-2 transition-transform cursor-default">
-                                    <span className="font-bold font-mono text-accent text-xl">2022</span>
-                                    <span className="text-white/80 font-sans text-lg md:text-xl">Spoke at the Eastern Architecture Summit</span>
+                                    <span className="font-bold font-mono text-accent text-xl">E2E</span>
+                                    <span className="text-white/80 font-sans text-lg md:text-xl">Concept design, approvals, working drawings, 3D visualisation, and execution support under one roof</span>
                                 </li>
                             </ul>
                         </div>
