@@ -7,55 +7,56 @@ gsap.registerPlugin(ScrollTrigger);
 const JHAROKHA_FRAMES = {
     pointed: {
         outer: "M22 168V58C34 54 48 42 60 22C72 42 86 54 98 58V168H22Z",
-        innerTransform: "translate(7.5 7) scale(0.85 0.9)",
-        shellClass: "px-[14px] py-[4px]",
-        glowClass: "inset-x-[22%] top-[12%] h-24",
-        contentClass: "pt-10",
-        topSpacerClass: "h-[86px]",
-        bodyClass: "min-h-[148px] pt-3",
-        iconWrapClass: "w-[38px] h-[38px]",
-        titleWrapClass: "max-w-[178px]",
-        bodyWrapClass: "max-w-[188px]",
-        bottomPanelClass: "max-w-[196px] pb-3",
+        innerTransform: "translate(8 8.5) scale(0.84 0.885)",
+        shellClass: "inset-x-[12px] inset-y-[8px]",
+        glowClass: "left-1/2 top-[132px] h-28 w-28 -translate-x-1/2",
+        iconTopClass: "top-[148px]",
+        dividerTopClass: "top-[296px]",
+        lineWidthClass: "w-[70%]",
+        panelTopClass: "top-[332px]",
+        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        titleWrapClass: "max-w-[230px]",
+        bodyWrapClass: "max-w-[236px]",
     },
     shouldered: {
         outer: "M20 168V74H27V57C27 47 33 39 41 35C49 31 56 24 60 14C64 24 71 31 79 35C87 39 93 47 93 57V74H100V168H20Z",
-        innerTransform: "translate(7.5 8.5) scale(0.85 0.885)",
-        shellClass: "px-[12px] py-[5px]",
-        glowClass: "inset-x-[20%] top-[13%] h-24",
-        contentClass: "pt-[42px]",
-        topSpacerClass: "h-[88px]",
-        bodyClass: "min-h-[146px] pt-2",
-        iconWrapClass: "w-[38px] h-[38px]",
-        titleWrapClass: "max-w-[182px]",
-        bodyWrapClass: "max-w-[190px]",
-        bottomPanelClass: "max-w-[196px] pb-3",
+        innerTransform: "translate(8 9) scale(0.84 0.875)",
+        shellClass: "inset-x-[11px] inset-y-[8px]",
+        glowClass: "left-1/2 top-[132px] h-28 w-28 -translate-x-1/2",
+        iconTopClass: "top-[148px]",
+        dividerTopClass: "top-[296px]",
+        lineWidthClass: "w-[70%]",
+        panelTopClass: "top-[332px]",
+        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        titleWrapClass: "max-w-[232px]",
+        bodyWrapClass: "max-w-[238px]",
     },
     scalloped: {
         outer: "M22 168V72C22 63 27 57 33 55C34 47 40 40 47 38C49 30 54 24 60 20C66 24 71 30 73 38C80 40 86 47 87 55C93 57 98 63 98 72V168H22Z",
-        innerTransform: "translate(8 9) scale(0.84 0.87)",
-        shellClass: "px-[15px] py-[5px]",
-        glowClass: "inset-x-[22%] top-[12%] h-24",
-        contentClass: "pt-[42px]",
-        topSpacerClass: "h-[92px]",
-        bodyClass: "min-h-[146px] pt-2",
-        iconWrapClass: "w-[40px] h-[40px]",
-        titleWrapClass: "max-w-[182px]",
-        bodyWrapClass: "max-w-[188px]",
-        bottomPanelClass: "max-w-[194px] pb-3",
+        innerTransform: "translate(8.5 10) scale(0.835 0.855)",
+        shellClass: "inset-x-[13px] inset-y-[9px]",
+        glowClass: "left-1/2 top-[132px] h-28 w-28 -translate-x-1/2",
+        iconTopClass: "top-[148px]",
+        dividerTopClass: "top-[296px]",
+        lineWidthClass: "w-[68%]",
+        panelTopClass: "top-[332px]",
+        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        titleWrapClass: "max-w-[232px]",
+        bodyWrapClass: "max-w-[238px]",
     },
     dome: {
         outer: "M18 168V82H24C24 44 40 18 60 18C80 18 96 44 96 82H102V168H18Z",
-        innerTransform: "translate(7.5 9) scale(0.85 0.87)",
-        shellClass: "px-[11px] py-[6px]",
-        glowClass: "inset-x-[19%] top-[12%] h-28",
-        contentClass: "pt-[46px]",
-        topSpacerClass: "h-[96px]",
-        bodyClass: "min-h-[148px] pt-2",
-        iconWrapClass: "w-[38px] h-[38px]",
-        titleWrapClass: "max-w-[192px]",
-        bodyWrapClass: "max-w-[196px]",
-        bottomPanelClass: "max-w-[202px] pb-3",
+        innerTransform: "translate(8 9.5) scale(0.84 0.865)",
+        shellClass: "inset-x-[10px] inset-y-[9px]",
+        glowClass: "left-1/2 top-[132px] h-32 w-32 -translate-x-1/2",
+        iconTopClass: "top-[148px]",
+        dividerTopClass: "top-[296px]",
+        lineWidthClass: "w-[70%]",
+        panelTopClass: "top-[332px]",
+        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        titleWrapClass: "max-w-[250px]",
+        bodyWrapClass: "max-w-[244px]",
+        titleClass: "tracking-[0.2em]",
     },
 };
 
@@ -211,7 +212,7 @@ const Process = () => {
 
     return (
         <section ref={sectionRef} id="process" data-theme="dark" className="bg-[#111111] text-white overflow-hidden py-24 border-t border-b border-black w-full relative">
-            <div className="flex flex-col justify-center w-full relative z-10 max-w-screen-2xl mx-auto">
+            <div className="flex flex-col justify-center w-full relative z-10 max-w-[1760px] mx-auto">
 
                 <div className="process-header px-8 lg:px-20 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div>
@@ -222,13 +223,13 @@ const Process = () => {
                     </div>
                 </div>
 
-                <div className="w-full px-6 sm:px-8 lg:px-20">
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 w-full items-start justify-items-center">
+                <div className="w-full px-6 sm:px-8 lg:px-12 2xl:px-16">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-9 xl:gap-8 2xl:gap-10 w-full items-start justify-items-center">
 
                         {steps.map((step) => (
                             <div
                                 key={step.id}
-                                className="process-card w-full max-w-[320px] sm:max-w-[330px] relative group flex flex-col min-h-[474px]"
+                                className="process-card w-full max-w-[356px] 2xl:max-w-[372px] relative group flex flex-col min-h-[592px]"
                                 style={{
                                     '--process-fill': step.palette.fill,
                                     '--process-fill-hover': step.palette.fillHover,
@@ -237,10 +238,12 @@ const Process = () => {
                                     '--process-inner': step.palette.inner,
                                     '--process-accent': step.palette.accent,
                                     '--process-line': step.palette.line,
+                                    '--process-shadow': step.palette.line,
+                                    '--process-shadow-hover': step.palette.stroke,
                                 }}
                             >
 
-                                <div className={`absolute inset-0 pointer-events-none z-0 ${step.frame.shellClass}`}>
+                                <div className={`process-frame-shell absolute pointer-events-none z-0 ${step.frame.shellClass}`}>
                                     <JharokhaFrame frame={step.frame} />
                                 </div>
 
@@ -249,43 +252,38 @@ const Process = () => {
                                     style={{ background: step.palette.glow }}
                                 ></div>
 
-                                <div className={`p-8 lg:px-10 lg:pb-12 relative z-10 flex flex-col h-full items-center text-center w-full min-w-0 ${step.frame.contentClass}`}>
-
-                                    <div className={`w-full ${step.frame.topSpacerClass}`}></div>
-
-                                    <div className={`flex w-full flex-col items-center justify-center ${step.frame.bodyClass}`}>
-                                        <div
-                                            className={`flex items-center justify-center relative z-10 overflow-hidden text-[var(--process-accent)] ${step.frame.iconWrapClass}`}
-                                        >
-                                            {step.icon}
-                                        </div>
+                                <div className="absolute inset-0 z-10 flex flex-col items-center text-center w-full min-w-0">
+                                    <div
+                                        className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center overflow-hidden text-[var(--process-accent)] ${step.frame.iconWrapClass} ${step.frame.iconTopClass}`}
+                                    >
+                                        {step.icon}
                                     </div>
 
-                                    <div className="mt-8 flex items-center justify-center w-full relative h-[2px]">
+                                    <div className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center w-full relative h-[16px] ${step.frame.dividerTopClass}`}>
                                         <div
-                                            className="w-2 h-2 rounded-full transition-all duration-500 relative z-10 shadow-[0_0_14px_var(--process-line)] bg-[var(--process-accent)]"
+                                            className="w-3 h-3 rounded-full transition-all duration-500 relative z-10 shadow-[0_0_16px_var(--process-line)] bg-[var(--process-accent)]"
                                         ></div>
                                         <div
-                                            className="absolute top-1/2 left-1/2 w-[62%] h-[1px] -translate-x-1/2 -translate-y-1/2 text-transparent"
+                                            className={`absolute top-1/2 left-1/2 h-[1px] -translate-x-1/2 -translate-y-1/2 text-transparent ${step.frame.lineWidthClass}`}
                                             style={{
                                                 backgroundImage: `linear-gradient(90deg, transparent 0%, ${step.palette.line} 50%, transparent 100%)`
                                             }}
                                         ></div>
                                     </div>
 
-                                    <div className={`mt-6 flex min-h-[112px] flex-col items-center justify-start w-full ${step.frame.bottomPanelClass}`}>
+                                    <div className={`absolute left-1/2 -translate-x-1/2 flex w-full flex-col items-center ${step.frame.panelTopClass}`}>
                                         <div className="flex flex-col items-center">
                                             <div className={`flex items-center justify-center w-full ${step.frame.titleWrapClass}`}>
-                                                <h3 className="font-sans text-[15px] font-semibold uppercase tracking-[0.24em] text-white/92">
+                                                <h3 className={`font-sans text-[17px] font-semibold uppercase text-white/92 ${step.frame.titleClass ?? 'tracking-[0.24em]'}`}>
                                                     {step.title}
                                                 </h3>
                                             </div>
-                                            <p className={`mt-4 text-white/60 font-sans text-[13.5px] leading-[1.6] group-hover:text-white/85 transition-colors duration-500 text-center ${step.frame.bodyWrapClass}`}>
+                                            <p className={`mt-6 text-white/60 font-sans text-[15px] leading-[1.75] group-hover:text-white/85 transition-colors duration-500 text-center ${step.frame.bodyWrapClass}`}>
                                                 {step.descLines.map((line) => (
                                                     <span key={line} className="block">
-                                                    {line}
-                                                </span>
-                                            ))}
+                                                        {line}
+                                                    </span>
+                                                ))}
                                             </p>
                                         </div>
                                     </div>

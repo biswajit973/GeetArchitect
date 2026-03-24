@@ -1,4 +1,5 @@
 import React from 'react';
+import { ADDRESS_SHORT, WHATSAPP_URL } from '../constants/contact';
 
 const BlogSection = () => {
     return (
@@ -31,7 +32,7 @@ const BlogSection = () => {
 
                 <div className="mt-14 flex flex-wrap items-center gap-6">
                     <a
-                        href="https://wa.me/919060408408"
+                        href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group relative bg-primary text-white px-8 py-4 rounded-full text-sm font-sans font-bold tracking-[0.2em] uppercase overflow-hidden hover:shadow-[0_10px_40px_rgba(0,0,0,0.2)] transition-all duration-500"
@@ -42,7 +43,7 @@ const BlogSection = () => {
 
                     <div className="flex items-center gap-2 text-primary/40 text-xs font-mono uppercase tracking-widest">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Junagarh, Odisha
+                        {ADDRESS_SHORT}
                     </div>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ADDRESS_FULL, PHONE_PAIR_DISPLAY, PRIMARY_TEL_URL } from '../constants/contact';
 
 const ContactModal = ({ isOpen, onClose }) => {
     const [formData, setFormData] = useState({ name: '', phone: '', description: '' });
@@ -39,13 +40,13 @@ const ContactModal = ({ isOpen, onClose }) => {
 
                         {/* Contact Cards */}
                         <div className="space-y-4">
-                            <a href="tel:+919060408408" className="flex items-center gap-4 bg-white/5 hover:bg-white/10 p-4 rounded-2xl transition-all duration-300 group border border-white/5 hover:border-white/10">
+                            <a href={PRIMARY_TEL_URL} className="flex items-center gap-4 bg-white/5 hover:bg-white/10 p-4 rounded-2xl transition-all duration-300 group border border-white/5 hover:border-white/10">
                                 <div className="w-11 h-11 shrink-0 rounded-full bg-accent/20 flex items-center justify-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.98.37 1.94.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.87.33 1.83.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                                 </div>
                                 <div>
                                     <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40">Call / WhatsApp</p>
-                                    <p className="text-sm font-sans font-semibold text-white/90 group-hover:text-white transition-colors">+91 90604 08408</p>
+                                    <p className="text-sm font-sans font-semibold text-white/90 group-hover:text-white transition-colors leading-snug">{PHONE_PAIR_DISPLAY}</p>
                                 </div>
                             </a>
 
@@ -65,7 +66,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                                 </div>
                                 <div>
                                     <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40">Visit Us</p>
-                                    <p className="text-sm font-sans font-semibold text-white/90 leading-snug">Shop No. 001, Beside Jio Office, Junagarh, Odisha</p>
+                                    <p className="text-sm font-sans font-semibold text-white/90 leading-snug">{ADDRESS_FULL}</p>
                                 </div>
                             </div>
                         </div>
@@ -104,7 +105,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                                 </div>
                                 <div>
                                     <label className="block text-xs font-semibold text-primary/70 mb-2 uppercase tracking-wider">Phone Number</label>
-                                    <input required type="tel" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} className="w-full bg-[#FAFAFA] border border-black/8 rounded-xl px-5 py-3.5 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all font-sans text-base" placeholder="+91 90604 08408" />
+                                    <input required type="tel" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} className="w-full bg-[#FAFAFA] border border-black/8 rounded-xl px-5 py-3.5 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all font-sans text-base" placeholder={PHONE_PAIR_DISPLAY} />
                                 </div>
                                 <div>
                                     <label className="block text-xs font-semibold text-primary/70 mb-2 uppercase tracking-wider">Project Details</label>

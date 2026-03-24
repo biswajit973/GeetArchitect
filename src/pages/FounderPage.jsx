@@ -14,6 +14,10 @@ const FounderPage = () => {
                 y: 50, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out",
                 scrollTrigger: { trigger: ".founder-trigger", start: "top 80%" }
             });
+            gsap.from(".founder-anim-secondary", {
+                y: 50, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out",
+                scrollTrigger: { trigger: ".founder-secondary", start: "top 80%" }
+            });
             gsap.from(".founder-cv-anim", {
                 y: 50, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out",
                 scrollTrigger: { trigger: ".cv-trigger", start: "top 80%" }
@@ -69,6 +73,62 @@ const FounderPage = () => {
 
                         <div className="flex gap-4 relative z-10">
                             <a href="https://www.instagram.com/architect_geet/" target="_blank" rel="noopener noreferrer" className="bg-white/10 hover:bg-white hover:text-black transition-colors px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm text-center w-full shadow-lg">View Instagram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="founder-secondary max-w-7xl mx-auto px-8 py-32 border-t border-black/5">
+                <div className="grid lg:grid-cols-[minmax(280px,420px)_1fr] gap-16 lg:gap-20 items-center">
+                    <div className="founder-anim-secondary relative">
+                        <div className="absolute -inset-4 bg-accent/6 rounded-[3rem] -z-10 blur-2xl"></div>
+                        <div className="overflow-hidden rounded-[3rem] bg-[#111111] shadow-[0_30px_70px_rgba(0,0,0,0.14)] border border-black/5">
+                            <img
+                                src="/teamMembers/rajesh-agarwal-vaastukar.jpg"
+                                alt="Mr. Rajesh Agarwal"
+                                className="w-full h-[520px] object-cover object-[center_22%]"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="founder-anim-secondary">
+                        <h3 className="text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-6 flex items-center gap-4">
+                            <span className="w-12 h-[1px] bg-accent"></span> About Rajesh
+                        </h3>
+                        <h2 className="text-[clamp(2.7rem,5.8vw,4.5rem)] font-serif font-bold text-primary leading-tight">
+                            <span className="inline-block whitespace-nowrap">Mr. Rajesh Agarwal</span>
+                        </h2>
+                        <p className="mt-5 text-xl md:text-2xl text-primary/78 font-sans leading-relaxed font-medium">
+                            Vaastu Consultant | Independent Vaastukaar Since 2002
+                        </p>
+                        <p className="founder-research-badge mt-3 inline-flex rounded-full border border-[#8A1538]/20 bg-[#fff8f8] px-5 py-2 text-sm font-bold uppercase tracking-[0.18em] text-[#8A1538]">
+                            360 Degree Positive Energy Researcher
+                        </p>
+
+                        <div className="mt-8 space-y-6 text-lg text-primary/68 font-sans leading-relaxed max-w-3xl">
+                            <p>
+                                With over two decades of dedicated experience, Mr. Rajesh Agarwal is a highly respected Vaastu Consultant practicing as an independent Vaastukaar since 2002. Guided by deep knowledge of traditional Vaastu Shastra principles and a practical understanding of modern architecture, he has helped clients create harmonious, balanced, and energy-aligned spaces.
+                            </p>
+                            <p>
+                                Over the years, he has served a diverse clientele across India and internationally, offering personalized consultations that enhance prosperity, health, and overall well-being. His approach blends authenticity, precision, and practical solutions tailored to each client&apos;s unique requirements.
+                            </p>
+                            <p>
+                                His expertise covers residential, commercial, and industrial spaces, making him a trusted name for those seeking positive transformation through Vaastu. He continues to serve clients worldwide, sharing his knowledge to create spaces that support success, stability, and peace.
+                            </p>
+                        </div>
+
+                        <div className="mt-10 flex flex-wrap gap-4">
+                            <span className="rounded-full border border-black/6 bg-[#faf7f2] px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary/75">
+                                Since 2002
+                            </span>
+                            <span className="rounded-full border border-black/6 bg-[#faf7f2] px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary/75">
+                                India + International
+                            </span>
+                            <span className="rounded-full border border-black/6 bg-[#faf7f2] px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary/75">
+                                Residential • Commercial • Industrial
+                            </span>
                         </div>
                     </div>
                 </div>

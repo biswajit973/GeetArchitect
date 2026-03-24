@@ -1,5 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { BadgePercent, Compass, FileCheck2, ScanEye } from 'lucide-react';
+import { WHATSAPP_URL } from '../constants/contact';
+
+const CHOOSE_US_POINTS = [
+    {
+        icon: BadgePercent,
+        title: 'Save 10-20% Cost',
+        detail: 'Smart planning from the start.',
+    },
+    {
+        icon: Compass,
+        title: 'Vaastu-Led Design',
+        detail: 'Balanced layouts with modern use.',
+    },
+    {
+        icon: ScanEye,
+        title: 'Clear 3D Visuals',
+        detail: 'See the space before site work.',
+    },
+    {
+        icon: FileCheck2,
+        title: 'Easy Approvals',
+        detail: 'Drawings and approvals under one roof.',
+    },
+];
 
 const Hero2 = () => {
     const containerRef = useRef(null);
@@ -97,6 +122,29 @@ const Hero2 = () => {
                     <p className="hero-text text-xl text-primary/70 max-w-xl mb-10 leading-relaxed font-sans cursor-text">
                         From concept design to approvals, working drawings, and 3D visualisation, we help you make clear decisions and avoid costly site changes later.
                     </p>
+                    <div className="hero-text mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                        {CHOOSE_US_POINTS.map(({ icon: Icon, title, detail }) => (
+                            <div
+                                key={title}
+                                className="group relative overflow-hidden rounded-[1.4rem] border border-[#ddd5cb] bg-white/74 px-4 py-4 shadow-[0_14px_32px_rgba(16,39,82,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(138,21,56,0.1)]"
+                            >
+                                <div className="absolute right-0 top-0 h-16 w-16 rounded-full bg-[radial-gradient(circle,rgba(138,21,56,0.14),transparent_68%)] blur-2xl transition-opacity duration-300 group-hover:opacity-100"></div>
+                                <div className="relative flex items-start gap-3">
+                                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/12 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                                        <Icon size={18} strokeWidth={1.9} />
+                                    </span>
+                                    <div>
+                                        <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
+                                            {title}
+                                        </h3>
+                                        <p className="mt-1 text-sm leading-6 text-primary/60">
+                                            {detail}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                     <div className="hero-text mb-10 flex flex-wrap gap-3 text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-primary/70">
                         <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">150+ Projects Since 2022</span>
                         <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">Residential • Commercial • Interiors</span>
@@ -107,7 +155,7 @@ const Hero2 = () => {
                             Get Free Consultation
                         </button>
                         <a
-                            href="https://wa.me/919060408408"
+                            href={WHATSAPP_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hero-btn rounded-[2rem] border border-primary/10 bg-white px-8 py-4 font-medium text-lg text-primary shadow-lg transition-all hover:border-accent hover:text-accent"

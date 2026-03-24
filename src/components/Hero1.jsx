@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { BadgeCheck, FileCheck2, Globe } from 'lucide-react';
+import { WHATSAPP_URL } from '../constants/contact';
 
 const TITLE_LINES = [
     ['GEET', 'AGARWAL'],
@@ -7,6 +9,21 @@ const TITLE_LINES = [
 ];
 
 const SERVICE_LINES = ['Architect', 'Interior Designer', 'Vastu Consultant'];
+
+const TRUST_POINTS = [
+    {
+        icon: BadgeCheck,
+        label: 'COA Licensed Architect',
+    },
+    {
+        icon: Globe,
+        label: 'Serving Odisha and India',
+    },
+    {
+        icon: FileCheck2,
+        label: 'Online Building Plan Approver',
+    },
+];
 
 const Hero1 = () => {
     const containerRef = useRef(null);
@@ -464,7 +481,7 @@ const Hero1 = () => {
                             Get Free Consultation
                         </button>
                         <a
-                            href="https://wa.me/919060408408"
+                            href={WHATSAPP_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="rounded-full border border-[#102752]/16 bg-white/72 px-7 py-3.5 font-ui text-[12px] font-semibold uppercase tracking-[0.22em] text-[#102752] transition-transform duration-300 hover:-translate-y-0.5"
@@ -475,6 +492,27 @@ const Hero1 = () => {
                     <span className="mt-8 font-ui text-[10px] uppercase tracking-[0.38em] text-[#102752]/44 sm:mt-10">
                         Tap the name
                     </span>
+                </div>
+            </div>
+            <div className="relative z-20 mx-auto -mt-7 w-full max-w-[1180px] px-5 pb-8 sm:-mt-8 sm:px-8 sm:pb-10 md:-mt-10 md:px-10 md:pb-12">
+                <div className="rounded-[28px] border border-[#d9d0c4] bg-white/88 p-2 shadow-[0_18px_42px_rgba(16,39,82,0.08)] backdrop-blur-xl">
+                    <div className="grid gap-2 md:grid-cols-3 md:gap-0">
+                        {TRUST_POINTS.map(({ icon: Icon, label }, index) => (
+                            <div
+                                key={label}
+                                className={`flex min-h-[72px] items-center justify-center gap-3 rounded-[22px] px-4 py-4 text-center ${
+                                    index < TRUST_POINTS.length - 1 ? 'md:border-r md:border-[#e8e0d5]' : ''
+                                }`}
+                            >
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+                                    <Icon size={18} strokeWidth={1.9} />
+                                </span>
+                                <span className="text-pretty font-ui text-[13px] font-semibold tracking-[0.02em] text-[#102752] sm:text-[14px]">
+                                    {label}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

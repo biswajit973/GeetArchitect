@@ -1,11 +1,12 @@
 import React from 'react';
 import { playClick } from '../utils/sounds';
+import { WHATSAPP_URL } from '../constants/contact';
 
 const WhatsAppOverlay = () => {
     return (
         <div className="fixed bottom-6 md:bottom-12 left-6 md:left-12 z-[100] group">
             <a
-                href="https://wa.me/919060408408"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClick}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Instagram, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, MessageCircle, Linkedin, Facebook, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ADDRESS_FULL, PHONE_PAIR_DISPLAY, WHATSAPP_URL } from '../constants/contact';
 
 const Footer = () => (
     <footer id="connect" data-theme="dark" className="bg-[#050505] text-white pt-24 pb-12 px-8 rounded-t-[3rem] lg:rounded-t-[5xl] relative -mt-16 z-20 shadow-[0_-20px_60px_rgba(0,0,0,0.5)] border-t border-white/5">
@@ -15,27 +16,33 @@ const Footer = () => (
             <div>
                 <h3 className="text-xl font-sans font-medium mb-10 flex items-center gap-4 text-white/90"><span className="w-8 h-[1px] bg-accent"></span> Contact</h3>
                 <ul className="space-y-8 text-white/60 font-sans text-lg">
-                    <li className="flex items-start gap-5 hover:text-white transition-colors cursor-pointer group"><MapPin className="text-accent shrink-0 group-hover:-translate-y-1 transition-transform" size={24} /> <span className="max-w-[200px] leading-snug">Shop No. 001, Beside Jio Office, Junagarh</span></li>
-                    <li className="flex items-center gap-5 hover:text-white transition-colors cursor-pointer group"><Phone className="text-accent shrink-0 group-hover:-translate-y-1 transition-transform" size={24} /> (+91) 90604 08408</li>
+                    <li className="flex items-start gap-5 hover:text-white transition-colors cursor-pointer group"><MapPin className="text-accent shrink-0 group-hover:-translate-y-1 transition-transform" size={24} /> <span className="max-w-[300px] leading-snug">{ADDRESS_FULL}</span></li>
+                    <li className="flex items-start gap-5 hover:text-white transition-colors cursor-pointer group"><Phone className="text-accent shrink-0 group-hover:-translate-y-1 transition-transform mt-1" size={24} /> <span className="max-w-[260px] leading-snug">{PHONE_PAIR_DISPLAY}</span></li>
                     <li className="flex items-center gap-5 hover:text-white transition-colors cursor-pointer group"><Mail className="text-accent shrink-0 group-hover:-translate-y-1 transition-transform" size={24} /> geetagarwal<wbr />architects@gmail.com</li>
                 </ul>
             </div>
             <div>
                 <h3 className="text-xl font-sans font-medium mb-10 flex items-center gap-4 text-white/90"><span className="w-8 h-[1px] bg-accent"></span> Social</h3>
-                <div className="flex flex-col gap-5">
-                    <a href="https://www.instagram.com/geet_agarwal_architects/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-5 bg-white-[0.03] hover:bg-accent hover:text-white p-4 rounded-3xl transition-all duration-300 group shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-white/5 hover:border-transparent hover:-translate-y-1">
-                        <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors"><Instagram size={22} /></div>
-                        <div>
-                            <p className="font-serif font-bold text-lg tracking-wide text-white/90 group-hover:text-white">Studio Instagram</p>
-                            <p className="font-sans text-xs text-white/40 group-hover:text-white/80 uppercase tracking-widest mt-1">@geet_agarwal_architects</p>
-                        </div>
+                <div className="flex flex-wrap gap-3">
+                    <a href="https://www.instagram.com/geet_agarwal_architects/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-white/8 bg-white/[0.04] px-4 py-3 text-sm text-white/76 transition-all duration-300 hover:border-accent/30 hover:bg-accent/12 hover:text-white">
+                        <Instagram size={16} className="text-accent" />
+                        Studio Instagram
                     </a>
-                    <a href="https://www.instagram.com/architect_geet/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-5 bg-white-[0.03] hover:bg-accent hover:text-white p-4 rounded-3xl transition-all duration-300 group shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-white/5 hover:border-transparent hover:-translate-y-1">
-                        <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors"><Instagram size={22} /></div>
-                        <div>
-                            <p className="font-serif font-bold text-lg tracking-wide text-white/90 group-hover:text-white">Founder Instagram</p>
-                            <p className="font-sans text-xs text-white/40 group-hover:text-white/80 uppercase tracking-widest mt-1">@architect_geet</p>
-                        </div>
+                    <a href="https://www.instagram.com/architect_geet/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-white/8 bg-white/[0.04] px-4 py-3 text-sm text-white/76 transition-all duration-300 hover:border-accent/30 hover:bg-accent/12 hover:text-white">
+                        <Instagram size={16} className="text-accent" />
+                        Founder Instagram
+                    </a>
+                    <a href="https://in.linkedin.com/in/ar-geet-agarwal-59a84614a" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-white/8 bg-white/[0.04] px-4 py-3 text-sm text-white/76 transition-all duration-300 hover:border-accent/30 hover:bg-accent/12 hover:text-white">
+                        <Linkedin size={16} className="text-accent" />
+                        LinkedIn
+                    </a>
+                    <a href="https://www.facebook.com/share/1E6mpDaZWE/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-white/8 bg-white/[0.04] px-4 py-3 text-sm text-white/76 transition-all duration-300 hover:border-accent/30 hover:bg-accent/12 hover:text-white">
+                        <Facebook size={16} className="text-accent" />
+                        Facebook
+                    </a>
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-white/8 bg-white/[0.04] px-4 py-3 text-sm text-white/76 transition-all duration-300 hover:border-accent/30 hover:bg-accent/12 hover:text-white">
+                        <MessageCircle size={16} className="text-accent" />
+                        WhatsApp
                     </a>
                 </div>
             </div>
