@@ -4,7 +4,7 @@ import { WHATSAPP_URL } from '../constants/contact';
 
 const WhatsAppOverlay = () => {
     return (
-        <div className="fixed bottom-6 md:bottom-12 left-6 md:left-12 z-[100] group">
+        <div className="fixed bottom-6 md:bottom-12 right-6 md:right-12 z-[100] group">
             <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -17,7 +17,7 @@ const WhatsAppOverlay = () => {
                 </svg>
             </a>
 
-            <span className="absolute left-full top-1/2 -translate-y-1/2 ml-4 bg-white text-[#1A1A1A] px-4 py-2.5 rounded-2xl text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.15)] pointer-events-none">
+            <span className="absolute right-full top-1/2 mr-4 -translate-y-1/2 bg-white text-[#1A1A1A] px-4 py-2.5 rounded-2xl text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.15)] pointer-events-none">
                 Chat on WhatsApp
             </span>
         </div>

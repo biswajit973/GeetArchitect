@@ -36,7 +36,7 @@ const GeetBot = () => {
             {/* FAB */}
             <button
                 onClick={() => { playClick(); setIsOpen(true); }}
-                className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[900] flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-primary text-white shadow-[0_18px_36px_rgba(16,39,82,0.28)] transition-all duration-400 hover:scale-[1.04] hover:bg-black ${isOpen ? 'scale-90 opacity-0 pointer-events-none' : 'scale-100 opacity-100 pointer-events-auto'}`}
+                className={`fixed bottom-6 left-6 md:bottom-10 md:left-10 z-[900] flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-primary text-white shadow-[0_18px_36px_rgba(16,39,82,0.28)] transition-all duration-400 hover:scale-[1.04] hover:bg-black ${isOpen ? 'scale-90 opacity-0 pointer-events-none' : 'scale-100 opacity-100 pointer-events-auto'}`}
                 aria-label="Open live chat"
             >
                 <MessageSquare size={22} />
@@ -44,7 +44,7 @@ const GeetBot = () => {
             </button>
 
             {/* Chat Window */}
-            <div className={`fixed bottom-24 right-3 z-[1000] flex max-h-[min(72vh,34rem)] w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.75rem] border border-black/6 bg-white/92 shadow-[0_28px_90px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-400 origin-bottom-right md:bottom-28 md:right-10 md:w-[22rem] ${isOpen ? 'translate-y-0 scale-100 opacity-100 pointer-events-auto' : 'translate-y-4 scale-95 opacity-0 pointer-events-none'}`}>
+            <div className={`fixed bottom-24 left-3 z-[1000] flex max-h-[min(72vh,34rem)] w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.75rem] border border-black/6 bg-white/92 shadow-[0_28px_90px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-400 origin-bottom-left md:bottom-28 md:left-10 md:w-[22rem] ${isOpen ? 'translate-y-0 scale-100 opacity-100 pointer-events-auto' : 'translate-y-4 scale-95 opacity-0 pointer-events-none'}`}>
 
                 {/* Header */}
                 <div className="relative z-10 flex items-center justify-between border-b border-black/5 bg-primary px-4 py-3.5 text-white shadow-lg">

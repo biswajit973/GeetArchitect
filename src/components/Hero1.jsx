@@ -334,6 +334,24 @@ const Hero1 = () => {
                 yoyo: true,
                 ease: 'sine.inOut',
             });
+
+            gsap.to('[data-hero-drift="vector-left"]', {
+                xPercent: 3,
+                yPercent: -4,
+                duration: 10,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+            });
+
+            gsap.to('[data-hero-drift="vector-right"]', {
+                xPercent: -3,
+                yPercent: 4,
+                duration: 11,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+            });
         }, containerRef);
 
         return () => {
@@ -434,6 +452,42 @@ const Hero1 = () => {
                         }
                     }}
                 >
+                    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                        <svg
+                            data-hero-ornament
+                            data-hero-drift="vector-left"
+                            className="hero-ghost-vector absolute left-[2%] top-[20%] hidden h-[11rem] w-[11rem] text-[#102752]/20 lg:block"
+                            viewBox="0 0 220 220"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <rect x="34" y="62" width="108" height="96" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                            <path d="M142 86H168V158H84" stroke="currentColor" strokeWidth="1.5" />
+                            <path d="M60 62V38H168V86" stroke="currentColor" strokeWidth="1.5" />
+                            <path d="M34 176H182" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
+                            <path d="M76 62V158" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 5" />
+                            <path d="M94 100A24 24 0 0 1 118 124" stroke="currentColor" strokeWidth="1.5" />
+                            <circle cx="118" cy="124" r="2.5" fill="currentColor" />
+                            <path d="M44 48H176" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 5" />
+                        </svg>
+                        <svg
+                            data-hero-ornament
+                            data-hero-drift="vector-right"
+                            className="hero-ghost-vector absolute right-[4%] top-[26%] hidden h-[10.75rem] w-[12.5rem] text-[#8A1538]/16 xl:block"
+                            viewBox="0 0 260 220"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path d="M42 162V96L128 46L214 96V162" stroke="currentColor" strokeWidth="1.6" />
+                            <path d="M64 162V114H192V162" stroke="currentColor" strokeWidth="1.4" />
+                            <path d="M92 162V132H122V162" stroke="currentColor" strokeWidth="1.4" />
+                            <path d="M140 126H176V154H140V126Z" stroke="currentColor" strokeWidth="1.4" />
+                            <path d="M128 46V24" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 5" />
+                            <path d="M30 174H226" stroke="currentColor" strokeWidth="1.2" strokeDasharray="5 5" />
+                            <path d="M52 84H204" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 5" />
+                            <circle cx="128" cy="46" r="3" fill="currentColor" />
+                        </svg>
+                    </div>
                     <div className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-accent/85 sm:mb-8 sm:gap-x-5 sm:text-[13px] md:text-[14px]">
                         {SERVICE_LINES.map((item, index) => (
                             <React.Fragment key={item}>
@@ -489,25 +543,23 @@ const Hero1 = () => {
                             WhatsApp Now
                         </a>
                     </div>
-                    <span className="mt-8 font-ui text-[10px] uppercase tracking-[0.38em] text-[#102752]/44 sm:mt-10">
-                        Tap the name
-                    </span>
                 </div>
             </div>
-            <div className="relative z-20 mx-auto -mt-7 w-full max-w-[1180px] px-5 pb-8 sm:-mt-8 sm:px-8 sm:pb-10 md:-mt-10 md:px-10 md:pb-12">
-                <div className="rounded-[28px] border border-[#d9d0c4] bg-white/88 p-2 shadow-[0_18px_42px_rgba(16,39,82,0.08)] backdrop-blur-xl">
+            <div className="relative z-20 mx-auto -mt-16 w-full max-w-[1180px] px-5 pb-8 sm:-mt-[4.5rem] sm:px-8 sm:pb-10 md:-mt-[5.5rem] md:px-10 md:pb-12">
+                <div className="hero-trust-panel rounded-[28px] border border-[#d9d0c4] bg-white/88 p-2 backdrop-blur-xl">
                     <div className="grid gap-2 md:grid-cols-3 md:gap-0">
                         {TRUST_POINTS.map(({ icon: Icon, label }, index) => (
                             <div
                                 key={label}
-                                className={`flex min-h-[72px] items-center justify-center gap-3 rounded-[22px] px-4 py-4 text-center ${
+                                className={`hero-trust-card group flex min-h-[72px] items-center justify-center gap-3 rounded-[22px] px-4 py-4 text-center ${
                                     index < TRUST_POINTS.length - 1 ? 'md:border-r md:border-[#e8e0d5]' : ''
                                 }`}
+                                style={{ animationDelay: `${index * 0.45}s` }}
                             >
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+                                <span className="hero-trust-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
                                     <Icon size={18} strokeWidth={1.9} />
                                 </span>
-                                <span className="text-pretty font-ui text-[13px] font-semibold tracking-[0.02em] text-[#102752] sm:text-[14px]">
+                                <span className="hero-trust-label text-pretty font-ui text-[13px] font-semibold tracking-[0.02em] text-[#102752] sm:text-[14px]">
                                     {label}
                                 </span>
                             </div>

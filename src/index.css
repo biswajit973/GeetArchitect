@@ -10,6 +10,16 @@
 }
 
 @layer base {
+    html {
+        font-size: 16px;
+    }
+
+    @media (min-width: 1200px) {
+        html {
+            font-size: 15px;
+        }
+    }
+
     body {
         @apply antialiased overflow-x-hidden;
     }
@@ -239,6 +249,90 @@
 
 .hero1-letter {
     will-change: transform, opacity, filter;
+}
+
+.hero-ghost-vector {
+    opacity: 0.055;
+    filter: blur(0.35px);
+}
+
+.hero-trust-panel {
+    position: relative;
+    box-shadow:
+        0 18px 26px rgba(255, 255, 255, 0.4),
+        0 26px 54px rgba(16, 39, 82, 0.14),
+        0 14px 24px rgba(138, 21, 56, 0.1);
+    transform: translateY(-2px);
+}
+
+.hero-trust-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .hero-trust-panel {
+        transform: perspective(1200px) rotateX(5deg) translateY(-4px);
+        transform-style: preserve-3d;
+    }
+}
+
+.hero-trust-card {
+    position: relative;
+    transition: transform 320ms ease, background-color 320ms ease, box-shadow 320ms ease;
+    animation: hero-trust-float 6s ease-in-out infinite;
+}
+
+.hero-trust-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+    opacity: 0;
+    transition: opacity 320ms ease;
+    pointer-events: none;
+}
+
+.hero-trust-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 16px 28px rgba(138, 21, 56, 0.08);
+}
+
+.hero-trust-card:hover::before {
+    opacity: 1;
+}
+
+.hero-trust-icon,
+.hero-trust-label {
+    transition: transform 320ms ease, color 320ms ease, box-shadow 320ms ease;
+}
+
+.hero-trust-card:hover .hero-trust-icon {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 24px rgba(138, 21, 56, 0.12);
+}
+
+.hero-trust-card:hover .hero-trust-label {
+    transform: translateY(-1px);
+    color: #8A1538;
+}
+
+@keyframes hero-trust-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
 }
 
 .founder-research-badge {

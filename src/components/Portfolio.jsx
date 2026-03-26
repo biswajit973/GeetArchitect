@@ -24,16 +24,18 @@ const Portfolio = () => {
 
             mm.add("(min-width: 1024px)", () => {
                 const track = trackRef.current;
+                const getScrollDistance = () => Math.max(track.scrollWidth - window.innerWidth + 220, 0);
+
                 gsap.to(track, {
-                    xPercent: -100,
-                    x: () => window.innerWidth,
+                    x: () => -getScrollDistance(),
                     ease: "none",
                     scrollTrigger: {
                         trigger: sectionRef.current,
                         start: "top top",
-                        end: () => "+=" + track.offsetWidth,
+                        end: () => "+=" + getScrollDistance(),
                         scrub: 1,
                         pin: true,
+                        anticipatePin: 1,
                         invalidateOnRefresh: true
                     }
                 });
@@ -97,16 +99,16 @@ const Portfolio = () => {
     ];
 
     return (
-        <section ref={sectionRef} id="portfolio" className="bg-background pt-32 pb-20 overflow-hidden relative border-t border-black/5">
+        <section ref={sectionRef} id="portfolio" className="bg-background pt-32 pb-20 overflow-x-hidden overflow-y-visible relative border-t border-black/5">
             <div className="px-8 max-w-7xl mx-auto mb-16 lg:mb-24">
                 <h2 className="text-4xl md:text-6xl font-serif text-primary mb-4">Selected Projects.</h2>
                 <p className="text-xl text-primary/60 font-sans max-w-3xl">Residential, commercial, institutional, and interior work shaped around function, budget, and long-term usability.</p>
             </div>
 
-            <div className="lg:h-[70vh] w-full flex lg:items-center px-8 lg:px-0">
-                <div ref={trackRef} className="flex flex-col lg:flex-row gap-10 lg:gap-20 lg:pl-[10vw] flex-nowrap w-full lg:w-max pb-10">
+            <div className="lg:h-[66vh] w-full flex lg:items-center px-8 lg:px-0">
+                <div ref={trackRef} className="flex flex-col lg:flex-row gap-10 lg:gap-14 lg:pl-[10vw] lg:pr-[16vw] flex-nowrap w-full lg:w-max pb-10 lg:pb-14">
                     {projects.map((p) => (
-                        <div key={p.id} className="portfolio-wrapper group w-full lg:w-[45vw] lg:max-w-[800px] h-[55vh] lg:h-[60vh] flex-shrink-0 cursor-pointer [perspective:1500px]">
+                        <div key={p.id} className="portfolio-wrapper group w-full lg:w-[36vw] lg:max-w-[640px] h-[55vh] lg:h-[50vh] flex-shrink-0 cursor-pointer [perspective:1500px]">
 
                             <div className="relative w-full h-full transition-all duration-[1200ms] ease-[cubic-bezier(0.23,1,0.32,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-xl hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] rounded-[2rem]">
 
@@ -114,9 +116,9 @@ const Portfolio = () => {
                                 <div className="absolute inset-0 [backface-visibility:hidden] rounded-[2rem] overflow-hidden bg-primary">
                                     <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-black/20 z-10 mix-blend-multiply"></div>
                                     <img src={p.img} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-[1200ms] ease-in-out" />
-                                    <div className="absolute bottom-10 left-10 z-20">
-                                        <h3 className="text-3xl md:text-5xl font-sans font-bold text-white mb-3 drop-shadow-md">{p.title}</h3>
-                                        <p className="text-accent font-sans font-bold tracking-[0.2em] uppercase text-sm drop-shadow-md">{p.desc}</p>
+                                    <div className="absolute bottom-7 left-7 z-20 pr-7 lg:bottom-8 lg:left-8">
+                                        <h3 className="text-3xl md:text-4xl lg:text-[2.7rem] font-sans font-bold text-white mb-3 drop-shadow-md leading-[0.95]">{p.title}</h3>
+                                        <p className="text-accent font-sans font-bold tracking-[0.18em] uppercase text-[12px] drop-shadow-md">{p.desc}</p>
                                     </div>
                                     <div className="absolute top-8 right-8 z-20 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white/80">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l-5.46 3.6" /></svg>

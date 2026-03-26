@@ -122,22 +122,22 @@ const Hero2 = () => {
                     <p className="hero-text text-xl text-primary/70 max-w-xl mb-10 leading-relaxed font-sans cursor-text">
                         From concept design to approvals, working drawings, and 3D visualisation, we help you make clear decisions and avoid costly site changes later.
                     </p>
-                    <div className="hero-text mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <div className="hero-text mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
                         {CHOOSE_US_POINTS.map(({ icon: Icon, title, detail }) => (
                             <div
                                 key={title}
-                                className="group relative overflow-hidden rounded-[1.4rem] border border-[#ddd5cb] bg-white/74 px-4 py-4 shadow-[0_14px_32px_rgba(16,39,82,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(138,21,56,0.1)]"
+                                className="group relative overflow-hidden rounded-[1.4rem] border border-[#ddd5cb] bg-white/78 px-4 py-4 shadow-[0_14px_32px_rgba(16,39,82,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(138,21,56,0.1)] xl:min-h-[168px] xl:px-5 xl:py-5"
                             >
                                 <div className="absolute right-0 top-0 h-16 w-16 rounded-full bg-[radial-gradient(circle,rgba(138,21,56,0.14),transparent_68%)] blur-2xl transition-opacity duration-300 group-hover:opacity-100"></div>
-                                <div className="relative flex items-start gap-3">
-                                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/12 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                                <div className="relative flex h-full flex-col items-start">
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1538]/12 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
                                         <Icon size={18} strokeWidth={1.9} />
                                     </span>
-                                    <div>
-                                        <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
+                                    <div className="mt-4 w-full">
+                                        <span className="inline-flex max-w-full rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.05] px-3 py-1.5 text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.08em] text-primary">
                                             {title}
-                                        </h3>
-                                        <p className="mt-1 text-sm leading-6 text-primary/60">
+                                        </span>
+                                        <p className="mt-3 max-w-[22ch] text-[13px] leading-[1.6] text-primary/66 text-balance xl:max-w-[19ch]">
                                             {detail}
                                         </p>
                                     </div>
