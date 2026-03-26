@@ -74,35 +74,35 @@ const Services = () => {
     ];
 
     return (
-        <section ref={ref} id="services" className="py-40 px-8 bg-white relative z-10 transition-colors duration-1000 overflow-hidden">
+        <section ref={ref} id="services" className="py-24 px-8 bg-white relative z-10 transition-colors duration-1000 overflow-hidden lg:py-28">
             <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col items-center justify-center mb-24">
+                <div className="mb-14 flex flex-col items-center justify-center lg:mb-16">
                     <h3 className="text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-6 flex items-center gap-4">
                         <span className="w-12 h-[1px] bg-accent/30"></span> Our Services <span className="w-12 h-[1px] bg-accent/30"></span>
                     </h3>
-                    <h2 className="text-5xl md:text-7xl font-serif text-primary text-center tracking-tight leading-[1.1]">Complete support<br /><span className="text-primary/40 italic text-4xl">under one roof</span></h2>
+                    <h2 className="text-center font-serif text-4xl leading-[1.08] tracking-tight text-primary md:text-6xl">Complete support<br /><span className="text-primary/40 italic text-3xl md:text-4xl">under one roof</span></h2>
                 </div>
 
                 <div className="grid lg:grid-cols-3 gap-8">
                     {services.map((item, i) => (
-                        <div key={i} className="service-card group bg-background p-12 lg:p-14 rounded-[2.5rem] transition-all duration-[800ms] hover:bg-white hover:shadow-[0_40px_80px_rgba(0,0,0,0.06)] border border-black/[0.03] hover:border-black/5 relative overflow-hidden flex flex-col h-[550px] cursor-pointer">
+                        <div key={i} className="service-card group bg-background p-9 lg:p-10 rounded-[2.5rem] transition-all duration-[800ms] hover:bg-white hover:shadow-[0_40px_80px_rgba(0,0,0,0.06)] border border-black/[0.03] hover:border-black/5 relative overflow-hidden flex flex-col h-[470px] lg:h-[490px] cursor-pointer">
 
                             {/* Ambient Abstract Visualizer */}
                             <item.visual />
 
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="text-primary/10 group-hover:text-accent/20 transition-colors duration-1000 mb-auto">
-                                    <span className="font-serif italic text-7xl font-light tracking-tighter">{item.num}</span>
+                                    <span className="font-serif italic text-6xl font-light tracking-tighter">{item.num}</span>
                                 </div>
 
-                                <div className="mt-auto transform translate-y-6 group-hover:translate-y-0 transition-transform duration-[800ms] ease-[cubic-bezier(0.25,1,0.5,1)]">
-                                    <h3 className="text-3xl lg:text-4xl font-serif font-bold text-primary mb-6 leading-tight whitespace-pre-line">{item.title}</h3>
-                                    <p className="text-primary/60 leading-relaxed font-sans text-[17px]">{item.desc}</p>
+                                <div className="mt-auto transform translate-y-4 group-hover:translate-y-0 transition-transform duration-[800ms] ease-[cubic-bezier(0.25,1,0.5,1)]">
+                                    <h3 className="mb-4 whitespace-pre-line font-serif text-[1.9rem] font-bold leading-tight text-primary lg:text-[2.2rem]">{item.title}</h3>
+                                    <p className="font-sans text-[15px] leading-relaxed text-primary/60">{item.desc}</p>
                                 </div>
                             </div>
 
                             {/* Premium Interaction Underline */}
-                            <div className="absolute bottom-12 left-12 lg:left-14 w-0 h-[2px] bg-accent group-hover:w-[50px] transition-all duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)] opacity-0 group-hover:opacity-100"></div>
+                            <div className="absolute bottom-9 left-9 lg:left-10 w-0 h-[2px] bg-accent group-hover:w-[50px] transition-all duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)] opacity-0 group-hover:opacity-100"></div>
                         </div>
                     ))}
                 </div>

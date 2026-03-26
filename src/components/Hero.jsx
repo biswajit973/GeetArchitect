@@ -106,38 +106,38 @@ const Hero2 = () => {
     }, []);
 
     return (
-        <section ref={containerRef} id="hero-2" className="relative min-h-screen flex flex-col justify-center px-8 md:px-20 overflow-hidden bg-background pt-24 pb-12">
+        <section ref={containerRef} id="hero-2" className="relative flex min-h-[82vh] flex-col justify-center overflow-hidden bg-background px-8 pt-16 pb-10 md:px-20 lg:min-h-[78vh] lg:pt-20 lg:pb-12">
             <div className="hero-bg absolute inset-0 z-0 opacity-15 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80')] bg-cover bg-center origin-center"></div>
             <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/90 to-transparent z-0"></div>
 
-            <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 mt-10">
+            <div className="relative z-10 mx-auto mt-6 flex w-full max-w-7xl flex-col items-center justify-between gap-10 md:flex-row lg:mt-8">
                 <div className="max-w-3xl flex-1">
-                    <h2 className="hero-text text-accent font-sans uppercase tracking-[0.2em] font-semibold mb-6">Why Clients Choose Us</h2>
-                    <h1 className="hero-text text-6xl md:text-8xl lg:text-[7rem] font-sans font-bold text-primary leading-[1] mb-2 tracking-tight">Designing smart,</h1>
-                    <div className="h-[7rem] md:h-[13rem] lg:h-[15rem] mb-4 md:mb-8">
-                        <h1 className="hero-text text-5xl md:text-7xl lg:text-[6rem] font-serif italic text-primary leading-[1.2]">
+                    <h2 className="hero-text mb-4 text-accent font-sans text-[11px] font-semibold uppercase tracking-[0.2em] sm:text-[12px]">Why Clients Choose Us</h2>
+                    <h1 className="hero-text mb-2 text-5xl font-sans font-bold leading-[1] tracking-tight text-primary md:text-7xl lg:text-[5.8rem]">Designing smart,</h1>
+                    <div className="mb-4 h-[5.5rem] md:mb-6 md:h-[9rem] lg:h-[10.5rem]">
+                        <h1 className="hero-text text-[2.9rem] font-serif italic leading-[1.16] text-primary md:text-[4.75rem] lg:text-[5.2rem]">
                             {typedText}<span className="inline-block w-1 h-[3.5rem] md:h-[5rem] lg:h-[6rem] bg-accent ml-2 animate-pulse align-middle"></span>
                         </h1>
                     </div>
-                    <p className="hero-text text-xl text-primary/70 max-w-xl mb-10 leading-relaxed font-sans cursor-text">
+                    <p className="hero-text mb-8 max-w-xl cursor-text font-sans text-[17px] leading-relaxed text-primary/70 md:text-[18px]">
                         From concept design to approvals, working drawings, and 3D visualisation, we help you make clear decisions and avoid costly site changes later.
                     </p>
-                    <div className="hero-text mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+                    <div className="hero-text mb-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-3.5">
                         {CHOOSE_US_POINTS.map(({ icon: Icon, title, detail }) => (
                             <div
                                 key={title}
-                                className="group relative overflow-hidden rounded-[1.4rem] border border-[#ddd5cb] bg-white/78 px-4 py-4 shadow-[0_14px_32px_rgba(16,39,82,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(138,21,56,0.1)] xl:min-h-[168px] xl:px-5 xl:py-5"
+                                className="group relative overflow-hidden rounded-[1.25rem] border border-[#ddd5cb] bg-white/78 px-4 py-4 shadow-[0_14px_32px_rgba(16,39,82,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(138,21,56,0.1)] xl:min-h-[152px] xl:px-[1.125rem] xl:py-[1.125rem]"
                             >
                                 <div className="absolute right-0 top-0 h-16 w-16 rounded-full bg-[radial-gradient(circle,rgba(138,21,56,0.14),transparent_68%)] blur-2xl transition-opacity duration-300 group-hover:opacity-100"></div>
                                 <div className="relative flex h-full flex-col items-start">
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1538]/12 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
-                                        <Icon size={18} strokeWidth={1.9} />
+                                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8A1538]/12 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                                        <Icon size={17} strokeWidth={1.9} />
                                     </span>
                                     <div className="mt-4 w-full">
-                                        <span className="inline-flex max-w-full rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.05] px-3 py-1.5 text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.08em] text-primary">
+                                        <span className="inline-flex max-w-full rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.05] px-3 py-1.5 text-[10.5px] font-semibold uppercase leading-[1.25] tracking-[0.08em] text-primary">
                                             {title}
                                         </span>
-                                        <p className="mt-3 max-w-[22ch] text-[13px] leading-[1.6] text-primary/66 text-balance xl:max-w-[19ch]">
+                                        <p className="mt-2.5 max-w-[24ch] text-[12.5px] leading-[1.55] text-primary/66 text-balance xl:max-w-[20ch]">
                                             {detail}
                                         </p>
                                     </div>
@@ -145,7 +145,7 @@ const Hero2 = () => {
                             </div>
                         ))}
                     </div>
-                    <div className="hero-text mb-10 flex flex-wrap gap-3 text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-primary/70">
+                    <div className="hero-text mb-8 flex flex-wrap gap-3 text-[10.5px] font-sans font-semibold uppercase tracking-[0.18em] text-primary/70">
                         <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">150+ Projects Since 2022</span>
                         <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">Residential • Commercial • Interiors</span>
                         <span className="rounded-full border border-primary/10 bg-white/70 px-4 py-2">Council of Architecture</span>
@@ -165,7 +165,7 @@ const Hero2 = () => {
                     </div>
                 </div>
 
-                <div ref={videoRef} className="hidden md:block relative z-20 shrink-0">
+                <div ref={videoRef} className="relative z-20 hidden shrink-0 md:block md:scale-[0.92] lg:scale-100">
                     <div className="absolute -inset-4 bg-accent/20 rounded-[2.5rem] blur-2xl -z-10"></div>
                     <div className="bg-white/10 backdrop-blur-xl p-4 rounded-[2rem] border border-white/20 shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-accent/30 rounded-full blur-3xl -z-10"></div>

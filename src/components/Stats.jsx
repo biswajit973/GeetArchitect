@@ -52,7 +52,7 @@ const Stats = () => {
     ];
 
     return (
-        <section ref={ref} data-theme="dark" className="relative py-40 pb-56 overflow-hidden bg-[#111111] px-8">
+        <section ref={ref} data-theme="dark" className="relative overflow-hidden bg-[#111111] px-8 py-24 pb-28 lg:py-28 lg:pb-32">
             {/* Cinematic Parallax Background */}
             <div className="stat-bg absolute inset-x-0 -top-[20%] h-[140%] z-0 bg-[url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80')] bg-cover bg-center brightness-50 mix-blend-overlay"></div>
 
@@ -60,14 +60,14 @@ const Stats = () => {
             <div className="absolute inset-0 bg-gradient-to-b from-[#111111] via-transparent to-[#111111] z-0 opacity-90"></div>
 
             <div className="relative z-10 max-w-7xl mx-auto">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-16 gap-x-8 text-center md:text-left">
+                <div className="grid grid-cols-2 gap-x-8 gap-y-12 text-center md:text-left lg:grid-cols-4">
                     {statsList.map((st, i) => (
                         <div key={i} className="flex flex-col md:border-l md:border-white/10 md:pl-10 group cursor-default relative overflow-hidden">
-                            <h3 className="stat-num text-5xl md:text-7xl font-serif text-white font-bold mb-4 drop-shadow-2xl group-hover:scale-105 transition-transform duration-700 origin-left" data-target={st.num} data-suffix={st.suffix}>
+                            <h3 className="stat-num mb-3 text-4xl font-serif font-bold text-white drop-shadow-2xl transition-transform duration-700 origin-left group-hover:scale-105 md:text-5xl" data-target={st.num} data-suffix={st.suffix}>
                                 0
                             </h3>
-                            <p className="text-xl md:text-2xl text-accent font-sans font-semibold tracking-widest uppercase mb-2 drop-shadow-lg">{st.label}</p>
-                            <p className="text-white/50 text-base md:text-lg font-sans font-light group-hover:text-white/80 transition-colors duration-500">{st.desc}</p>
+                            <p className="mb-2 font-sans text-base font-semibold uppercase tracking-[0.18em] text-accent drop-shadow-lg md:text-lg">{st.label}</p>
+                            <p className="font-sans text-sm font-light text-white/50 transition-colors duration-500 group-hover:text-white/80 md:text-[15px]">{st.desc}</p>
                         </div>
                     ))}
                 </div>

@@ -99,14 +99,14 @@ const Team = () => {
     };
 
     return (
-        <section id="team" className="py-40 pl-8 lg:pl-20 bg-[#FAFAFA] overflow-hidden">
-            <div className="max-w-[1400px] mx-auto pr-8 lg:pr-20 mb-16 flex flex-col md:flex-row justify-between items-end gap-8">
+        <section id="team" className="py-24 pl-8 lg:pl-20 bg-[#FAFAFA] overflow-hidden lg:py-28">
+            <div className="max-w-[1400px] mx-auto pr-8 lg:pr-20 mb-12 flex flex-col md:flex-row justify-between items-end gap-8">
                 <div>
                     <h3 className="text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-6 flex items-center gap-4">
                         <span className="w-12 h-[1px] bg-accent"></span> Our Team
                     </h3>
-                    <h2 className="text-5xl md:text-7xl font-serif text-primary leading-[1.1] tracking-tight">People behind the <span className="italic text-primary/40">studio.</span></h2>
-                    <p className="mt-5 max-w-2xl font-sans text-lg leading-relaxed text-primary/60">
+                    <h2 className="text-4xl md:text-6xl font-serif text-primary leading-[1.08] tracking-tight">People behind the <span className="italic text-primary/40">studio.</span></h2>
+                    <p className="mt-4 max-w-2xl font-sans text-[17px] leading-relaxed text-primary/60">
                         A hands-on team across architecture, interiors, engineering, and Vaastu guidance.
                     </p>
                 </div>
@@ -122,13 +122,13 @@ const Team = () => {
 
             <div
                 ref={scrollRef}
-                className="flex gap-8 lg:gap-12 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-16 pt-4"
+                className="flex gap-6 lg:gap-8 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-12 pt-3"
                 style={{ paddingRight: '10vw' }}
             >
                 {team.map((member, i) => (
                     <div
                         key={i}
-                        className="min-w-[320px] lg:min-w-[400px] snap-start bg-white p-5 lg:p-6 rounded-[2.5rem] lg:rounded-[3rem] shadow-[0_20px_40px_rgba(0,0,0,0.03)] border border-black/[0.04] group hover:-translate-y-4 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] relative flex flex-col cursor-pointer"
+                        className="min-w-[300px] lg:min-w-[360px] snap-start bg-white p-4 lg:p-5 rounded-[2.2rem] lg:rounded-[2.6rem] shadow-[0_20px_40px_rgba(0,0,0,0.03)] border border-black/[0.04] group hover:-translate-y-4 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] relative flex flex-col cursor-pointer"
                         role="button"
                         tabIndex={0}
                         onClick={() => setSelectedMember(member)}
@@ -143,7 +143,7 @@ const Team = () => {
                         {/* Decorative ID Card Edge */}
                         <div className="absolute top-12 left-0 w-2 h-20 bg-accent rounded-r-lg opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
 
-                        <div className="w-full aspect-[4/5] bg-background rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden relative mb-8">
+                        <div className="w-full aspect-[4/4.75] bg-background rounded-[1.8rem] lg:rounded-[2.2rem] overflow-hidden relative mb-6">
                             <img src={member.img} alt={member.name} className="w-full h-full object-cover object-top grayscale-[12%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)]" />
 
                             {/* ID Badge glass overlay */}
@@ -153,12 +153,12 @@ const Team = () => {
                             </div>
                         </div>
 
-                        <div className="px-4 pb-4 flex justify-between items-end">
+                        <div className="px-3 pb-3 flex justify-between items-end">
                             <div>
-                                <h3 className="font-serif text-3xl font-bold text-primary mb-2 line-clamp-1">{member.name}</h3>
+                                <h3 className="font-serif text-[1.75rem] font-bold text-primary mb-2 line-clamp-1">{member.name}</h3>
                                 <p className="font-sans text-accent text-sm tracking-widest uppercase font-medium">{member.role}</p>
-                                <p className="mt-3 max-w-[240px] font-sans text-sm leading-6 text-primary/58">{member.meta}</p>
-                                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-accent/15 bg-accent/[0.04] px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+                                <p className="mt-3 max-w-[240px] font-sans text-[13px] leading-6 text-primary/58">{member.meta}</p>
+                                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent/15 bg-accent/[0.04] px-4 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
                                     View Profile
                                 </div>
                             </div>

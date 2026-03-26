@@ -382,7 +382,7 @@ const Hero1 = () => {
         >
             <div
                 data-hero-board
-                className="hero1-blueprint-board hero1-blueprint-surface relative flex min-h-[calc(100dvh-88px)] w-full items-center justify-center overflow-hidden border-y border-[#d8d1c7] px-6 py-16 sm:px-10 md:px-16 md:py-24"
+                className="hero1-blueprint-board hero1-blueprint-surface relative flex min-h-[clamp(38rem,84dvh,50rem)] w-full items-center justify-center overflow-hidden border-y border-[#d8d1c7] px-6 py-12 sm:px-10 sm:py-14 md:px-16 md:py-16"
             >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.65),transparent_55%)]"></div>
                 <div
@@ -488,7 +488,7 @@ const Hero1 = () => {
                             <circle cx="128" cy="46" r="3" fill="currentColor" />
                         </svg>
                     </div>
-                    <div className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-accent/85 sm:mb-8 sm:gap-x-5 sm:text-[13px] md:text-[14px]">
+                    <div className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-accent/85 sm:mb-6 sm:gap-x-5 sm:text-[12.5px] md:text-[13px]">
                         {SERVICE_LINES.map((item, index) => (
                             <React.Fragment key={item}>
                                 {index > 0 && (
@@ -498,20 +498,20 @@ const Hero1 = () => {
                             </React.Fragment>
                         ))}
                     </div>
-                    <div className="space-y-3 sm:space-y-4 md:space-y-5">
+                    <div className="space-y-2.5 sm:space-y-3 md:space-y-4">
                         {TITLE_LINES.map((line, lineIndex) => (
                             <div
                                 key={`line-${lineIndex}`}
-                                className="hero1-brand-shadow flex items-center justify-center gap-x-[0.16em] font-display text-[clamp(3rem,9.6vw,8.25rem)] font-extrabold uppercase leading-[0.84] text-accent sm:gap-x-[0.18em]"
+                                className="hero1-brand-shadow flex items-center justify-center gap-x-[0.15em] font-display text-[clamp(2.7rem,8.9vw,7.6rem)] font-extrabold uppercase leading-[0.84] text-accent sm:gap-x-[0.17em]"
                             >
                                 {line.map((word, wordIndex) => renderWord(word, `${lineIndex}-${wordIndex}`))}
                             </div>
                         ))}
                     </div>
-                    <p className="mt-8 max-w-3xl text-balance font-ui text-[clamp(1.15rem,2vw,1.9rem)] font-medium leading-[1.35] text-[#102752] sm:mt-10">
+                    <p className="mt-6 max-w-3xl text-balance font-ui text-[clamp(1.05rem,1.8vw,1.65rem)] font-medium leading-[1.35] text-[#102752] sm:mt-8">
                         Designing Spaces That Work, Inspire &amp; Perform
                     </p>
-                    <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-[#102752]/72 sm:text-[12px]">
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[10.5px] font-ui font-semibold uppercase tracking-[0.2em] text-[#102752]/72 sm:text-[11px]">
                         <span className="rounded-full border border-[#102752]/12 bg-white/55 px-4 py-2">
                             150+ Projects Since 2022
                         </span>
@@ -523,7 +523,7 @@ const Hero1 = () => {
                         </span>
                     </div>
                     <div
-                        className="mt-8 flex flex-wrap items-center justify-center gap-4"
+                        className="mt-7 flex flex-wrap items-center justify-center gap-4"
                         onClick={(event) => event.stopPropagation()}
                         onKeyDown={(event) => event.stopPropagation()}
                     >
@@ -545,21 +545,21 @@ const Hero1 = () => {
                     </div>
                 </div>
             </div>
-            <div className="relative z-20 mx-auto -mt-16 w-full max-w-[1180px] px-5 pb-8 sm:-mt-[4.5rem] sm:px-8 sm:pb-10 md:-mt-[5.5rem] md:px-10 md:pb-12">
-                <div className="hero-trust-panel rounded-[28px] border border-[#d9d0c4] bg-white/88 p-2 backdrop-blur-xl">
+            <div className="relative z-20 mx-auto -mt-4 w-full max-w-[1050px] px-5 pb-7 sm:-mt-6 sm:px-8 sm:pb-8 md:-mt-7 md:px-10 md:pb-10">
+                <div className="hero-trust-panel rounded-[24px] border border-[#d9d0c4] bg-white/88 p-1.5 backdrop-blur-xl">
                     <div className="grid gap-2 md:grid-cols-3 md:gap-0">
                         {TRUST_POINTS.map(({ icon: Icon, label }, index) => (
                             <div
                                 key={label}
-                                className={`hero-trust-card group flex min-h-[72px] items-center justify-center gap-3 rounded-[22px] px-4 py-4 text-center ${
+                                className={`hero-trust-card group flex min-h-[60px] items-center justify-center gap-2.5 rounded-[18px] px-3 py-3 text-center ${
                                     index < TRUST_POINTS.length - 1 ? 'md:border-r md:border-[#e8e0d5]' : ''
                                 }`}
                                 style={{ animationDelay: `${index * 0.45}s` }}
                             >
-                                <span className="hero-trust-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
-                                    <Icon size={18} strokeWidth={1.9} />
+                                <span className="hero-trust-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#8A1538]/10 bg-[#8A1538]/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+                                    <Icon size={16} strokeWidth={1.9} />
                                 </span>
-                                <span className="hero-trust-label text-pretty font-ui text-[13px] font-semibold tracking-[0.02em] text-[#102752] sm:text-[14px]">
+                                <span className="hero-trust-label text-pretty font-ui text-[12px] font-semibold tracking-[0.015em] text-[#102752] sm:text-[12.5px]">
                                     {label}
                                 </span>
                             </div>

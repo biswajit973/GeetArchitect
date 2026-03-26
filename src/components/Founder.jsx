@@ -53,10 +53,10 @@ const Founder = () => {
     ];
 
     return (
-        <section ref={sectionRef} id="founder" className="py-32 px-8 bg-white overflow-hidden relative">
-            <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24 relative z-10">
+        <section ref={sectionRef} id="founder" className="py-20 px-8 bg-white overflow-hidden relative lg:py-24">
+            <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16 relative z-10">
 
-                <div className="founder-img-col w-full lg:w-5/12 relative h-[500px] sm:h-[650px] lg:h-[750px] group">
+                <div className="founder-img-col w-full lg:w-5/12 relative h-[420px] sm:h-[520px] lg:h-[620px] group">
                     <div className="absolute -inset-4 bg-accent/10 rounded-[3rem] -z-10 rotate-3 transform transition-transform group-hover:rotate-6 duration-500"></div>
 
                     {slides.map((slide, i) => {
@@ -100,17 +100,17 @@ const Founder = () => {
                     })}
                 </div>
 
-                <div className="w-full lg:w-7/12 mt-10 lg:mt-0">
+                <div className="w-full lg:w-7/12 mt-6 lg:mt-0">
                     <h3 className="founder-text text-accent font-sans uppercase tracking-[0.2em] font-semibold mb-4 flex items-center gap-4">
                         <span className="w-12 h-[2px] bg-accent"></span> Meet the Founder
                     </h3>
-                    <h2 className="founder-text text-5xl md:text-7xl font-serif text-primary mb-8 leading-[1.1]">
+                    <h2 className="founder-text text-4xl md:text-6xl font-serif text-primary mb-6 leading-[1.08]">
                         Ar. Geet Agarwal
                     </h2>
-                    <p className="founder-text text-2xl text-primary/80 font-sans mb-6 leading-relaxed font-medium">
+                    <p className="founder-text text-xl text-primary/80 font-sans mb-5 leading-relaxed font-medium">
                         Licensed architect under the Council of Architecture, Government of India.
                     </p>
-                    <p className="founder-text text-lg text-primary/60 font-sans mb-10 leading-relaxed max-w-2xl">
+                    <p className="founder-text text-[17px] text-primary/60 font-sans mb-8 leading-relaxed max-w-2xl">
                         Since 2022, he has led 150+ projects across residential, commercial, institutional, and interior work with a strong focus on planning, technical clarity, and execution support.
                     </p>
                     <div className="founder-text flex flex-wrap gap-4 mt-8">

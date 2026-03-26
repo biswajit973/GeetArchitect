@@ -10,11 +10,11 @@ const JHAROKHA_FRAMES = {
         innerTransform: "translate(8 8.5) scale(0.84 0.885)",
         shellClass: "inset-x-[12px] inset-y-[8px]",
         glowClass: "left-1/2 top-[132px] h-28 w-28 -translate-x-1/2",
-        iconTopClass: "top-[148px]",
-        dividerTopClass: "top-[296px]",
+        iconTopClass: "top-[140px]",
+        dividerTopClass: "top-[278px]",
         lineWidthClass: "w-[70%]",
-        panelTopClass: "top-[332px]",
-        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        panelTopClass: "top-[310px]",
+        iconWrapClass: "h-[38px] w-[38px] p-[1px]",
         titleWrapClass: "max-w-[230px]",
         bodyWrapClass: "max-w-[236px]",
     },
@@ -23,11 +23,11 @@ const JHAROKHA_FRAMES = {
         innerTransform: "translate(8 9) scale(0.84 0.875)",
         shellClass: "inset-x-[11px] inset-y-[8px]",
         glowClass: "left-1/2 top-[132px] h-28 w-28 -translate-x-1/2",
-        iconTopClass: "top-[148px]",
-        dividerTopClass: "top-[296px]",
+        iconTopClass: "top-[140px]",
+        dividerTopClass: "top-[278px]",
         lineWidthClass: "w-[70%]",
-        panelTopClass: "top-[332px]",
-        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        panelTopClass: "top-[310px]",
+        iconWrapClass: "h-[38px] w-[38px] p-[1px]",
         titleWrapClass: "max-w-[232px]",
         bodyWrapClass: "max-w-[238px]",
     },
@@ -36,11 +36,11 @@ const JHAROKHA_FRAMES = {
         innerTransform: "translate(8.5 10) scale(0.835 0.855)",
         shellClass: "inset-x-[13px] inset-y-[9px]",
         glowClass: "left-1/2 top-[132px] h-28 w-28 -translate-x-1/2",
-        iconTopClass: "top-[148px]",
-        dividerTopClass: "top-[296px]",
+        iconTopClass: "top-[140px]",
+        dividerTopClass: "top-[278px]",
         lineWidthClass: "w-[68%]",
-        panelTopClass: "top-[332px]",
-        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        panelTopClass: "top-[310px]",
+        iconWrapClass: "h-[38px] w-[38px] p-[1px]",
         titleWrapClass: "max-w-[232px]",
         bodyWrapClass: "max-w-[238px]",
     },
@@ -49,11 +49,11 @@ const JHAROKHA_FRAMES = {
         innerTransform: "translate(8 9.5) scale(0.84 0.865)",
         shellClass: "inset-x-[10px] inset-y-[9px]",
         glowClass: "left-1/2 top-[132px] h-32 w-32 -translate-x-1/2",
-        iconTopClass: "top-[148px]",
-        dividerTopClass: "top-[296px]",
+        iconTopClass: "top-[140px]",
+        dividerTopClass: "top-[278px]",
         lineWidthClass: "w-[70%]",
-        panelTopClass: "top-[332px]",
-        iconWrapClass: "h-[42px] w-[42px] p-[1px]",
+        panelTopClass: "top-[310px]",
+        iconWrapClass: "h-[38px] w-[38px] p-[1px]",
         titleWrapClass: "max-w-[250px]",
         bodyWrapClass: "max-w-[244px]",
         titleClass: "tracking-[0.2em]",
@@ -211,25 +211,25 @@ const Process = () => {
     }, []);
 
     return (
-        <section ref={sectionRef} id="process" data-theme="dark" className="bg-[#111111] text-white overflow-hidden py-24 border-t border-b border-black w-full relative">
+        <section ref={sectionRef} id="process" data-theme="dark" className="bg-[#111111] text-white overflow-hidden py-20 border-t border-b border-black w-full relative lg:py-[5.5rem]">
             <div className="flex flex-col justify-center w-full relative z-10 max-w-[1760px] mx-auto">
 
-                <div className="process-header px-8 lg:px-20 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div className="process-header px-8 lg:px-20 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-8 lg:mb-12">
                     <div>
                         <h3 className="text-accent font-sans uppercase tracking-[0.3em] font-semibold mb-6 flex items-center gap-4">
                             <span className="w-12 h-[1px] bg-accent"></span> Our Process
                         </h3>
-                        <h2 className="text-5xl md:text-7xl font-serif leading-[1.1] tracking-tight">How we <br /><span className="italic text-white/40">work.</span></h2>
+                        <h2 className="text-4xl md:text-6xl font-serif leading-[1.08] tracking-tight">How we <br /><span className="italic text-white/40">work.</span></h2>
                     </div>
                 </div>
 
                 <div className="w-full px-6 sm:px-8 lg:px-12 2xl:px-16">
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-9 xl:gap-8 2xl:gap-10 w-full items-start justify-items-center">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 xl:gap-7 2xl:gap-8 w-full items-start justify-items-center">
 
                         {steps.map((step) => (
                             <div
                                 key={step.id}
-                                className="process-card w-full max-w-[356px] 2xl:max-w-[372px] relative group flex flex-col min-h-[592px]"
+                                className="process-card w-full max-w-[340px] 2xl:max-w-[352px] relative group flex flex-col min-h-[540px]"
                                 style={{
                                     '--process-fill': step.palette.fill,
                                     '--process-fill-hover': step.palette.fillHover,
@@ -274,11 +274,11 @@ const Process = () => {
                                     <div className={`absolute left-1/2 -translate-x-1/2 flex w-full flex-col items-center ${step.frame.panelTopClass}`}>
                                         <div className="flex flex-col items-center">
                                             <div className={`flex items-center justify-center w-full ${step.frame.titleWrapClass}`}>
-                                                <h3 className={`font-sans text-[17px] font-semibold uppercase text-white/92 ${step.frame.titleClass ?? 'tracking-[0.24em]'}`}>
+                                                <h3 className={`font-sans text-[16px] font-semibold uppercase text-white/92 ${step.frame.titleClass ?? 'tracking-[0.22em]'}`}>
                                                     {step.title}
                                                 </h3>
                                             </div>
-                                            <p className={`mt-6 text-white/60 font-sans text-[15px] leading-[1.75] group-hover:text-white/85 transition-colors duration-500 text-center ${step.frame.bodyWrapClass}`}>
+                                            <p className={`mt-5 text-white/60 font-sans text-[14px] leading-[1.65] group-hover:text-white/85 transition-colors duration-500 text-center ${step.frame.bodyWrapClass}`}>
                                                 {step.descLines.map((line) => (
                                                     <span key={line} className="block">
                                                         {line}

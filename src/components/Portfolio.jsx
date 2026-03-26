@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Portfolio = () => {
     const sectionRef = useRef(null);
     const trackRef = useRef(null);
+    const carouselTweenRef = useRef(null);
     const [selectedProject, setSelectedProject] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -19,41 +20,60 @@ const Portfolio = () => {
     };
 
     useEffect(() => {
+        let resizeTimeout;
         let ctx = gsap.context(() => {
-            let mm = gsap.matchMedia();
-
-            mm.add("(min-width: 1024px)", () => {
+            const buildCarousel = () => {
+                carouselTweenRef.current?.kill();
                 const track = trackRef.current;
-                const getScrollDistance = () => Math.max(track.scrollWidth - window.innerWidth + 220, 0);
+                if (!track) return;
 
-                gsap.to(track, {
-                    x: () => -getScrollDistance(),
+                gsap.set(track, { x: 0 });
+
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (prefersReducedMotion || window.innerWidth < 1024) return;
+
+                const singleSetWidth = track.scrollWidth / 2;
+                if (!singleSetWidth) return;
+
+                carouselTweenRef.current = gsap.to(track, {
+                    x: -singleSetWidth,
+                    duration: singleSetWidth / 42,
                     ease: "none",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top top",
-                        end: () => "+=" + getScrollDistance(),
-                        scrub: 1,
-                        pin: true,
-                        anticipatePin: 1,
-                        invalidateOnRefresh: true
-                    }
+                    repeat: -1,
                 });
-            });
+            };
 
-            gsap.from(".portfolio-wrapper", {
+            gsap.from(".portfolio-card", {
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: "top 70%"
+                    start: "top 72%"
                 },
                 y: 50,
                 opacity: 0,
                 duration: 1,
-                stagger: 0.2,
+                stagger: 0.12,
                 ease: "power2.out"
             });
+
+            buildCarousel();
+
+            const handleResize = () => {
+                window.clearTimeout(resizeTimeout);
+                resizeTimeout = window.setTimeout(buildCarousel, 100);
+            };
+
+            window.addEventListener("resize", handleResize, { passive: true });
+
+            return () => {
+                window.clearTimeout(resizeTimeout);
+                window.removeEventListener("resize", handleResize);
+            };
         }, sectionRef);
-        return () => ctx.revert();
+
+        return () => {
+            carouselTweenRef.current?.kill();
+            ctx.revert();
+        };
     }, []);
 
     const projects = [
@@ -98,56 +118,88 @@ const Portfolio = () => {
         }
     ];
 
+    const carouselProjects = [...projects, ...projects];
+
+    const renderProjectCard = (project, key, sizeClass = "aspect-[4/4.7]") => (
+        <div key={key} className={`portfolio-card group w-full cursor-pointer [perspective:1500px] ${sizeClass}`}>
+            <div className="relative h-full w-full rounded-[2rem] shadow-xl transition-all duration-[1200ms] ease-[cubic-bezier(0.23,1,0.32,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)]">
+                <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-primary [backface-visibility:hidden]">
+                    <div className="absolute inset-0 z-10 bg-gradient-to-t from-primary/80 via-transparent to-black/20 mix-blend-multiply"></div>
+                    <img
+                        src={project.img}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-in-out group-hover:scale-110"
+                    />
+                    <div className="absolute bottom-5 left-5 z-20 pr-5 lg:bottom-6 lg:left-6">
+                        <h3 className="mb-2 text-[1.7rem] font-sans font-bold leading-[0.98] text-white drop-shadow-md sm:text-[1.95rem] xl:text-[2.2rem]">
+                            {project.title}
+                        </h3>
+                        <p className="text-[10.5px] font-sans font-bold uppercase tracking-[0.17em] text-accent drop-shadow-md xl:text-[11px]">
+                            {project.desc}
+                        </p>
+                    </div>
+                    <div className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white/80 lg:right-6 lg:top-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l-5.46 3.6" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div className="absolute inset-0 flex flex-col justify-center rounded-[2rem] border border-black/10 bg-[#FAFAFA] p-7 [backface-visibility:hidden] [transform:rotateY(180deg)] lg:p-8">
+                    <h3 className="mb-4 text-[2rem] font-serif font-bold text-primary xl:text-[2.1rem]">{project.title}</h3>
+                    <p className="mb-7 text-[15px] leading-relaxed text-primary/70 xl:text-[1rem]">
+                        {project.simpleDesc}
+                    </p>
+                    <div
+                        onClick={(e) => handleReadMore(project, e)}
+                        className="group/btn mt-auto flex cursor-pointer items-center justify-between border-t border-black/10 pt-5"
+                    >
+                        <span className="font-mono text-sm font-bold tracking-[0.28em] text-accent">YEAR: {project.year}</span>
+                        <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors group-hover/btn:text-accent">
+                            View Details
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover/btn:translate-x-1">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
     return (
-        <section ref={sectionRef} id="portfolio" className="bg-background pt-32 pb-20 overflow-x-hidden overflow-y-visible relative border-t border-black/5">
-            <div className="px-8 max-w-7xl mx-auto mb-16 lg:mb-24">
-                <h2 className="text-4xl md:text-6xl font-serif text-primary mb-4">Selected Projects.</h2>
-                <p className="text-xl text-primary/60 font-sans max-w-3xl">Residential, commercial, institutional, and interior work shaped around function, budget, and long-term usability.</p>
+        <section ref={sectionRef} id="portfolio" className="relative overflow-visible border-t border-black/5 bg-background pt-20 pb-16 lg:pt-24 lg:pb-[4.5rem]">
+            <div className="mx-auto mb-12 max-w-7xl px-8 lg:mb-16">
+                <h2 className="mb-3 text-4xl font-serif text-primary md:text-5xl">Selected Projects.</h2>
+                <p className="max-w-3xl font-sans text-[17px] leading-relaxed text-primary/60 md:text-[18px]">Residential, commercial, institutional, and interior work shaped around function, budget, and long-term usability.</p>
             </div>
 
-            <div className="lg:h-[66vh] w-full flex lg:items-center px-8 lg:px-0">
-                <div ref={trackRef} className="flex flex-col lg:flex-row gap-10 lg:gap-14 lg:pl-[10vw] lg:pr-[16vw] flex-nowrap w-full lg:w-max pb-10 lg:pb-14">
-                    {projects.map((p) => (
-                        <div key={p.id} className="portfolio-wrapper group w-full lg:w-[36vw] lg:max-w-[640px] h-[55vh] lg:h-[50vh] flex-shrink-0 cursor-pointer [perspective:1500px]">
+            <div className="px-8 lg:hidden">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2">
+                    {projects.map((project) => renderProjectCard(project, project.id, "aspect-[16/10]"))}
+                </div>
+            </div>
 
-                            <div className="relative w-full h-full transition-all duration-[1200ms] ease-[cubic-bezier(0.23,1,0.32,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-xl hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] rounded-[2rem]">
-
-                                {/* FRONT FACE */}
-                                <div className="absolute inset-0 [backface-visibility:hidden] rounded-[2rem] overflow-hidden bg-primary">
-                                    <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-black/20 z-10 mix-blend-multiply"></div>
-                                    <img src={p.img} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-[1200ms] ease-in-out" />
-                                    <div className="absolute bottom-7 left-7 z-20 pr-7 lg:bottom-8 lg:left-8">
-                                        <h3 className="text-3xl md:text-4xl lg:text-[2.7rem] font-sans font-bold text-white mb-3 drop-shadow-md leading-[0.95]">{p.title}</h3>
-                                        <p className="text-accent font-sans font-bold tracking-[0.18em] uppercase text-[12px] drop-shadow-md">{p.desc}</p>
-                                    </div>
-                                    <div className="absolute top-8 right-8 z-20 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white/80">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l-5.46 3.6" /></svg>
-                                    </div>
-                                </div>
-
-                                {/* BACK FACE (Case Study Copy) */}
-                                <div className="absolute inset-0 bg-[#FAFAFA] [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[2rem] p-10 md:p-14 flex flex-col justify-center border border-black/10">
-                                    <h3 className="text-3xl md:text-5xl font-serif text-primary font-bold mb-6">{p.title}</h3>
-                                    <p className="text-lg md:text-xl text-primary/70 font-sans leading-relaxed mb-10">
-                                        {p.simpleDesc}
-                                    </p>
-                                    <div
-                                        onClick={(e) => handleReadMore(p, e)}
-                                        className="mt-auto flex justify-between items-center pt-8 border-t border-black/10 group/btn cursor-pointer"
-                                    >
-                                        <span className="font-mono text-accent text-base font-bold tracking-[0.3em]">YEAR: {p.year}</span>
-                                        <span className="font-sans text-primary text-sm font-bold tracking-widest uppercase flex items-center gap-2 group-hover/btn:text-accent transition-colors">
-                                            View Details
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover/btn:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                        </span>
-                                    </div>
-                                </div>
-
+            <div className="hidden lg:block">
+                <div className="mx-auto max-w-[1560px] overflow-hidden px-8">
+                    <div
+                        ref={trackRef}
+                        className="flex w-max gap-6 py-3 xl:gap-7"
+                        onMouseEnter={() => carouselTweenRef.current?.pause()}
+                        onMouseLeave={() => carouselTweenRef.current?.play()}
+                    >
+                        {carouselProjects.map((project, index) => (
+                            <div
+                                key={`${project.id}-${index}`}
+                                className="w-[calc((100vw-11rem)/4)] min-w-[13rem] max-w-[17.25rem] xl:w-[calc((100vw-15rem)/4)] 2xl:w-[17.25rem]"
+                                aria-hidden={index >= projects.length}
+                            >
+                                {renderProjectCard(project, `${project.id}-card-${index}`)}
                             </div>
-                        </div>
-                    ))}
-                    <div className="hidden lg:flex w-[10vw] flex-shrink-0 items-center justify-center">
-                        <h3 className="text-4xl font-serif italic text-primary/30 rotate-90">Gallery End</h3>
+                        ))}
                     </div>
                 </div>
             </div>

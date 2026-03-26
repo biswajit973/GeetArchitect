@@ -26,9 +26,9 @@ const projects = [
 
 const OngoingProjects = () => {
     return (
-        <section className="border-t border-[#8A1538]/10 bg-[#f3efe8] px-6 py-16 sm:px-8 md:py-20 lg:px-20">
+        <section className="border-t border-[#8A1538]/10 bg-[#f3efe8] px-6 py-12 sm:px-8 md:py-14 lg:px-20">
             <div className="mx-auto max-w-5xl">
-                <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                     <div>
                         <div className="mb-2 inline-flex items-center gap-3 rounded-full border border-[#8A1538]/14 bg-white px-3 py-1.5">
                             <span className="ongoing-blink relative inline-flex h-2 w-2 rounded-full bg-[#8A1538]"></span>

@@ -3,34 +3,34 @@ import { ADDRESS_SHORT, WHATSAPP_URL } from '../constants/contact';
 
 const BlogSection = () => {
     return (
-        <section className="bg-[#FAFAFA] py-24 lg:py-36 px-6 sm:px-8 lg:px-20 border-t border-black/5 relative overflow-hidden">
+        <section className="bg-[#FAFAFA] px-6 py-[4.5rem] sm:px-8 lg:px-20 lg:py-[5.5rem] border-t border-black/5 relative overflow-hidden">
             <div className="absolute right-0 top-1/2 -translate-y-1/2 text-[18rem] font-serif italic text-black/[0.025] leading-none pointer-events-none select-none hidden lg:block">
                 Go
             </div>
 
             <div className="max-w-5xl mx-auto">
-                <div className="flex items-center gap-4 mb-12">
+                <div className="flex items-center gap-4 mb-8">
                     <span className="w-10 h-[1px] bg-accent"></span>
                     <span className="text-accent font-sans uppercase tracking-[0.3em] text-xs font-bold">Why Clients Choose Us</span>
                 </div>
 
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-primary leading-[1.1] tracking-tight mb-10">
+                <h2 className="mb-8 text-4xl font-serif font-bold leading-[1.08] tracking-tight text-primary sm:text-5xl lg:text-[3.35rem]">
                     Design decisions get easier when the process is clear.
                 </h2>
 
-                <div className="space-y-6 max-w-3xl">
-                    <p className="font-sans leading-relaxed text-primary/80 text-xl font-medium">
+                <div className="max-w-3xl space-y-5">
+                    <p className="font-sans text-lg font-medium leading-relaxed text-primary/80">
                         We do not just show ideas. We help clients make better decisions from the first brief to the final execution stage.
                     </p>
-                    <p className="font-sans leading-relaxed text-primary/70 text-lg">
+                    <p className="font-sans text-[16px] leading-relaxed text-primary/70">
                         Clients come to us for smart space planning, Vaastu-integrated design, premium yet cost-effective interiors, and strong 3D visualisation before site work begins.
                     </p>
-                    <p className="font-sans leading-relaxed text-primary/70 text-lg">
+                    <p className="font-sans text-[16px] leading-relaxed text-primary/70">
                         The goal is simple: create spaces that are beautiful, practical, sustainable, and valuable for the people using them.
                     </p>
                 </div>
 
-                <div className="mt-14 flex flex-wrap items-center gap-6">
+                <div className="mt-10 flex flex-wrap items-center gap-6">
                     <a
                         href={WHATSAPP_URL}
                         target="_blank"
