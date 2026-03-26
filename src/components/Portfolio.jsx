@@ -13,8 +13,7 @@ const Portfolio = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleReadMore = (project, e) => {
-        // Stop bubbling to prevent weird outer hover triggers
-        e.stopPropagation();
+        e?.stopPropagation();
         setSelectedProject(project);
         setIsModalOpen(true);
     };
@@ -82,6 +81,7 @@ const Portfolio = () => {
             img: "/project_one_video/RENDER- EXTERIOR@BISWAJIT THAKUR 4.jpg",
             video: ["/project_one_video/EXTRIO.mp4", "/project_one_video/REEL1.mp4"],
             year: "2024",
+            cardBlurb: "Daylit family home.",
             simpleDesc: "A Vaastu-aware family home shaped for daylight, airflow, and comfortable daily living.",
             longDesc: [
                 "This residence was planned for a family that wanted a practical home with strong natural light, easy movement, and a calm everyday feel. We balanced Vaastu inputs with a clean modern layout.",
@@ -91,6 +91,7 @@ const Portfolio = () => {
         },
         {
             id: 2, title: "Lumina Workspace", desc: "Raipur • Commercial Interior", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80", year: "2024",
+            cardBlurb: "Efficient modern workspace.",
             simpleDesc: "A commercial workspace planned to feel efficient, bright, and client-ready from entry to meeting areas.",
             longDesc: [
                 "The client needed a space that supported team flow, visiting clients, and daily operations without feeling heavy or closed. We opened up the layout and gave each zone a clear purpose.",
@@ -100,6 +101,7 @@ const Portfolio = () => {
         },
         {
             id: 3, title: "Campus Resource Centre", desc: "Kalahandi • Institutional", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80", year: "2023",
+            cardBlurb: "Clear durable campus block.",
             simpleDesc: "An institutional block designed for easy movement, better supervision, and durable day-to-day use.",
             longDesc: [
                 "This project focused on clarity, durability, and better everyday usability for staff and users. We prioritised movement patterns, visible circulation, and easy-to-maintain planning decisions.",
@@ -109,6 +111,7 @@ const Portfolio = () => {
         },
         {
             id: 4, title: "Urban Loft Renewal", desc: "Bhubaneswar • Interior Upgrade", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80", year: "2023",
+            cardBlurb: "Calm compact refresh.",
             simpleDesc: "A compact interior upgrade that made the home feel larger, calmer, and more efficient.",
             longDesc: [
                 "The existing layout felt tight and visually heavy, so we reorganised the plan for better openness, cleaner storage, and more comfortable day-to-day use.",
@@ -120,54 +123,63 @@ const Portfolio = () => {
 
     const carouselProjects = [...projects, ...projects];
 
-    const renderProjectCard = (project, key, sizeClass = "aspect-[4/4.7]") => (
-        <div key={key} className={`portfolio-card group w-full cursor-pointer [perspective:1500px] ${sizeClass}`}>
-            <div className="relative h-full w-full rounded-[2rem] shadow-xl transition-all duration-[1200ms] ease-[cubic-bezier(0.23,1,0.32,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)]">
-                <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-primary [backface-visibility:hidden]">
-                    <div className="absolute inset-0 z-10 bg-gradient-to-t from-primary/80 via-transparent to-black/20 mix-blend-multiply"></div>
-                    <img
-                        src={project.img}
-                        alt={project.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-in-out group-hover:scale-110"
-                    />
-                    <div className="absolute bottom-5 left-5 z-20 pr-5 lg:bottom-6 lg:left-6">
-                        <h3 className="mb-2 text-[1.7rem] font-sans font-bold leading-[0.98] text-white drop-shadow-md sm:text-[1.95rem] xl:text-[2.2rem]">
-                            {project.title}
-                        </h3>
-                        <p className="text-[10.5px] font-sans font-bold uppercase tracking-[0.17em] text-accent drop-shadow-md xl:text-[11px]">
-                            {project.desc}
-                        </p>
-                    </div>
-                    <div className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white/80 lg:right-6 lg:top-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l-5.46 3.6" />
-                        </svg>
-                    </div>
+    const renderProjectCard = (project, key, sizeClass = "aspect-[4/5.2]") => (
+        <article
+            key={key}
+            className={`portfolio-card group w-full cursor-pointer ${sizeClass}`}
+            role="button"
+            tabIndex={0}
+            onClick={(event) => handleReadMore(project, event)}
+            onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    handleReadMore(project, event);
+                }
+            }}
+            aria-label={`View details for ${project.title}`}
+        >
+            <div className="relative h-full w-full overflow-hidden rounded-[2rem] border border-black/8 bg-primary shadow-[0_24px_60px_rgba(0,0,0,0.12)] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:shadow-[0_34px_74px_rgba(0,0,0,0.16)]">
+                <img
+                    src={project.img}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081226]/58 via-[#081226]/8 to-black/10 transition-opacity duration-500 group-hover:from-[#081226]/66"></div>
+
+                <div className="absolute left-5 top-5 z-20 h-2.5 w-2.5 rounded-full bg-white/72 shadow-[0_0_18px_rgba(255,255,255,0.38)]"></div>
+
+                <div className="absolute inset-x-5 bottom-5 z-20 transition-opacity duration-300 lg:group-hover:opacity-0">
+                    <h3 className="text-[1.7rem] font-sans font-bold leading-[0.98] text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.32)] sm:text-[1.85rem] xl:text-[2rem]">
+                        {project.title}
+                    </h3>
                 </div>
 
-                <div className="absolute inset-0 flex flex-col justify-center rounded-[2rem] border border-black/10 bg-[#FAFAFA] p-7 [backface-visibility:hidden] [transform:rotateY(180deg)] lg:p-8">
-                    <h3 className="mb-4 text-[2rem] font-serif font-bold text-primary xl:text-[2.1rem]">{project.title}</h3>
-                    <p className="mb-7 text-[15px] leading-relaxed text-primary/70 xl:text-[1rem]">
-                        {project.simpleDesc}
-                    </p>
-                    <div
-                        onClick={(e) => handleReadMore(project, e)}
-                        className="group/btn mt-auto flex cursor-pointer items-center justify-between border-t border-black/10 pt-5"
-                    >
-                        <span className="font-mono text-sm font-bold tracking-[0.28em] text-accent">YEAR: {project.year}</span>
-                        <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary transition-colors group-hover/btn:text-accent">
-                            View Details
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover/btn:translate-x-1">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </span>
+                <div className="absolute inset-x-4 bottom-4 z-30 rounded-[1.55rem] border border-white/24 bg-[linear-gradient(180deg,rgba(255,255,255,0.68),rgba(244,240,234,0.52))] shadow-[0_22px_42px_rgba(16,39,82,0.14)] backdrop-blur-xl opacity-100 translate-y-0 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:inset-x-5 lg:bottom-5 lg:opacity-0 lg:translate-y-7 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                    <div className="p-4 lg:p-5">
+                        <p className="mb-2 text-[10.5px] font-sans font-semibold uppercase tracking-[0.18em] text-[#102752]/70">
+                            {project.desc}
+                        </p>
+
+                        <div className="border-t border-black/10 pt-4">
+                            <p className="text-[13px] leading-[1.55] text-primary/82 lg:text-[13.5px]">
+                                {project.cardBlurb}
+                            </p>
+                            <div className="mt-4 flex items-center justify-end gap-3">
+                                <span className="inline-flex items-center gap-2 rounded-full border border-[#102752]/12 bg-white/52 px-3 py-1.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#102752] shadow-[0_10px_18px_rgba(16,39,82,0.08)] transition-transform duration-300 group-hover:translate-x-0.5">
+                                    View Details
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </article>
     );
 
     return (
@@ -194,7 +206,7 @@ const Portfolio = () => {
                         {carouselProjects.map((project, index) => (
                             <div
                                 key={`${project.id}-${index}`}
-                                className="w-[calc((100vw-11rem)/4)] min-w-[13rem] max-w-[17.25rem] xl:w-[calc((100vw-15rem)/4)] 2xl:w-[17.25rem]"
+                                className="w-[calc((100vw-11rem)/4)] min-w-[14.25rem] max-w-[18.5rem] xl:w-[calc((100vw-15rem)/4)] 2xl:w-[18.5rem]"
                                 aria-hidden={index >= projects.length}
                             >
                                 {renderProjectCard(project, `${project.id}-card-${index}`)}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Portfolio from '../components/Portfolio';
@@ -7,12 +7,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PortfolioPage = () => {
     const pageRef = useRef(null);
+    const [activePdf, setActivePdf] = useState(null);
 
     const projectIndex = [
         { id: '01', title: 'Naik Residence', meta: 'Bhawanipatna, Odisha • Residential' },
         { id: '02', title: 'Lumina Workspace', meta: 'Raipur • Commercial Interior' },
         { id: '03', title: 'Campus Resource Centre', meta: 'Kalahandi • Institutional' },
         { id: '04', title: 'Urban Loft Renewal', meta: 'Bhubaneswar • Interior Upgrade' },
+    ];
+
+    const drawingFiles = [
+        "00- FRONT PAGE@BISWAJIT THAKUR.pdf",
+        "01- SITE PLAN@BISWAJIT THAKUR.pdf",
+        "02-FLOOR PLAN@BISWAJIT THAKUR.pdf",
+        "03-MASONARY PLAN@BISWAJIT THAKUR.pdf",
+        "04-DOORANDWINDOW@BISWAJIT THAKUR.pdf",
+        "05-COLUMN AND FOOTING PLAN@BISWAJIT THAKUR.pdf",
+        "06-EXCAVATION LAYOUT@BISWAJIT THAKUR.pdf",
+        "07-CENTERLINE PLAN@BISWAJIT THAKUR.pdf",
+        "08-PLINTH BEAM PLAN@BISWAJIT THAKUR.pdf",
+        "09-COLUMN BEAM DETAILS@BISWAJIT THAKUR.pdf"
     ];
 
     useEffect(() => {
@@ -25,6 +39,13 @@ const PortfolioPage = () => {
         }, pageRef);
         return () => ctx.revert();
     }, []);
+
+    useEffect(() => {
+        document.body.style.overflow = activePdf ? 'hidden' : 'auto';
+        return () => {
+            document.body.style.overflow = 'auto';
+        };
+    }, [activePdf]);
 
     return (
         <main ref={pageRef} data-theme="dark" className="relative min-h-screen bg-[#0A0A0A] text-white pt-40 pb-20 overflow-hidden">
@@ -96,28 +117,27 @@ const PortfolioPage = () => {
                 <div className="mb-32">
                     <h3 className="text-3xl font-serif font-bold mb-12 border-b border-white/10 pb-6 header-reveal">Drawings</h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                        {[
-                            "00- FRONT PAGE@BISWAJIT THAKUR.pdf",
-                            "01- SITE PLAN@BISWAJIT THAKUR.pdf",
-                            "02-FLOOR PLAN@BISWAJIT THAKUR.pdf",
-                            "03-MASONARY PLAN@BISWAJIT THAKUR.pdf",
-                            "04-DOORANDWINDOW@BISWAJIT THAKUR.pdf",
-                            "05-COLUMN AND FOOTING PLAN@BISWAJIT THAKUR.pdf",
-                            "06-EXCAVATION LAYOUT@BISWAJIT THAKUR.pdf",
-                            "07-CENTERLINE PLAN@BISWAJIT THAKUR.pdf",
-                            "08-PLINTH BEAM PLAN@BISWAJIT THAKUR.pdf",
-                            "09-COLUMN BEAM DETAILS@BISWAJIT THAKUR.pdf"
-                        ].map((pdf, i) => (
+                        {drawingFiles.map((pdf, i) => (
                             <div key={i} className="gallery-item w-full bg-white/5 rounded-3xl overflow-hidden shadow-xl border border-white/10 flex flex-col">
                                 <div className="p-4 bg-white/10 border-b border-white/10 flex justify-between items-center">
                                     <span className="font-sans font-bold text-sm tracking-wide line-clamp-1">{pdf.replace('@BISWAJIT THAKUR.pdf', '').replace('.pdf', '')}</span>
-                                    <a href={`/plansPDFs/${pdf}`} target="_blank" rel="noopener noreferrer" className="bg-accent/20 hover:bg-accent text-accent hover:text-white px-3 py-1 rounded-full text-xs font-mono transition-colors">OPEN</a>
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setActivePdf(pdf)}
+                                            className="rounded-full border border-white/12 bg-white/8 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-white/80 transition-colors hover:bg-white/16 hover:text-white"
+                                        >
+                                            Enlarge
+                                        </button>
+                                        <a href={`/plansPDFs/${pdf}`} target="_blank" rel="noopener noreferrer" className="bg-accent/20 hover:bg-accent text-accent hover:text-white px-3 py-1 rounded-full text-xs font-mono transition-colors">Open</a>
+                                    </div>
                                 </div>
-                                <div className="w-full h-[500px] md:h-[600px] relative bg-white">
+                                <div className="relative aspect-[1.42/1] w-full overflow-hidden bg-white">
                                     <iframe
-                                        src={`/plansPDFs/${pdf}#toolbar=0&view=FitH`}
-                                        className="w-full h-full"
+                                        src={`/plansPDFs/${pdf}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&zoom=135`}
+                                        className="absolute left-1/2 top-1/2 block h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 border-0 bg-white"
                                         title={pdf}
+                                        loading="lazy"
                                     />
                                 </div>
                             </div>
@@ -144,6 +164,48 @@ const PortfolioPage = () => {
                     </div>
                 </div>
             </div>
+
+            {activePdf && (
+                <div className="fixed inset-0 z-[800] flex items-center justify-center bg-black/78 px-4 py-6 backdrop-blur-md" onClick={() => setActivePdf(null)}>
+                    <div className="relative flex h-[92vh] w-full max-w-7xl flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#121212] shadow-[0_40px_120px_rgba(0,0,0,0.45)]" onClick={(event) => event.stopPropagation()}>
+                        <div className="flex items-center justify-between border-b border-white/10 bg-white/6 px-5 py-4">
+                            <div className="min-w-0">
+                                <p className="truncate font-sans text-sm font-semibold tracking-wide text-white">
+                                    {activePdf.replace('@BISWAJIT THAKUR.pdf', '').replace('.pdf', '')}
+                                </p>
+                                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                                    Drawing Preview
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <a
+                                    href={`/plansPDFs/${activePdf}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="rounded-full border border-white/12 bg-white/8 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.18em] text-white/82 transition-colors hover:bg-white/16 hover:text-white"
+                                >
+                                    Open Tab
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => setActivePdf(null)}
+                                    className="rounded-full border border-white/12 bg-white/8 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.18em] text-white/82 transition-colors hover:bg-white/16 hover:text-white"
+                                >
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="relative flex-1 bg-white">
+                            <iframe
+                                src={`/plansPDFs/${activePdf}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&zoom=150`}
+                                className="absolute left-1/2 top-1/2 block h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2 border-0 bg-white"
+                                title={activePdf}
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
         </main>
     );
 };
